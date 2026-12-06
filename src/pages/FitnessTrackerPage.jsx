@@ -48,7 +48,7 @@ function HistoryChart({ history }) {
               <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: 'var(--muted)', fontSize: 10 }} />
               <YAxis axisLine={false} tickLine={false} tick={{ fill: 'var(--muted)', fontSize: 9 }} />
               <Tooltip contentStyle={{ border: '1px solid var(--line)', borderRadius: 9, background: 'var(--surface)', color: 'var(--ink)', fontSize: 11 }} labelFormatter={(_, payload) => payload[0] ? formatDateKey(payload[0].payload.date) : ''} formatter={(value) => [`${value.toLocaleString()} steps`, 'Steps']} />
-              <Bar dataKey="steps" fill="#43865d" radius={[5, 5, 0, 0]} maxBarSize={34} />
+              <Bar dataKey="steps" fill="var(--color-gold)" radius={[5, 5, 0, 0]} maxBarSize={34} />
             </BarChart>
           </ResponsiveContainer>
         </div>

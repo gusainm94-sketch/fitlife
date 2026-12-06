@@ -82,7 +82,7 @@ function HabitTracker() {
       </div>
       <div className="habit-progress-label"><span>{completedCount} of {DAILY_HABITS.length} completed</span><strong>{completionPercent}%</strong></div>
       <div className="tracker-progress-track" role="progressbar" aria-label="Daily habit completion" aria-valuemin="0" aria-valuemax={DAILY_HABITS.length} aria-valuenow={completedCount}>
-        <span className="habit-progress-fill" style={{ width: `${completionPercent}%` }} />
+        <span className="habit-progress-fill" style={{ width: `${completionPercent}%`, '--progress-percent': completionPercent }} />
       </div>
       <div className="habit-list">
         {DAILY_HABITS.map(({ id, label, detail }, index) => {

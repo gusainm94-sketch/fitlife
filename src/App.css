@@ -2325,6 +2325,434 @@ body:not(:has(.habits-page)) .main-area {
   background: linear-gradient(135deg, rgb(223 245 239 / 78%) 0%, rgb(209 240 233 / 55%) 50%, rgb(239 250 244 / 82%) 100%);
 }
 
+/* Charcoal + warm gold theme layer. These tokens are intentionally shared by
+   the shell, feature pages, dialogs, forms, charts, and the existing Water
+   Intake layout. No route or component structure is changed here. */
+body,
+.app-shell,
+.auth-page,
+.profile-setup-page,
+.route-error,
+.route-loading {
+  color: var(--text-primary);
+  background: var(--canvas);
+}
+
+.sidebar {
+  color: var(--color-warm-white);
+  background: linear-gradient(180deg, var(--color-near-black), #181b1f 74%, var(--color-charcoal));
+  box-shadow: 14px 0 36px rgb(17 19 21 / 12%);
+}
+.brand,
+.brand-name,
+.nav-link:hover,
+.nav-link.active,
+.user-mini strong { color: var(--color-warm-white); }
+.brand-mark { color: var(--color-near-black); background: var(--color-gold); box-shadow: 0 8px 18px rgb(198 161 91 / 22%); }
+.brand-name span { color: var(--color-gold); }
+.nav-group-label,
+.nav-section-label { color: var(--color-muted-grey); }
+.nav-link { color: #cbc7bf; }
+.nav-link:hover { background: rgb(198 161 91 / 10%); }
+.nav-link.active { border-color: rgb(198 161 91 / 24%); background: linear-gradient(90deg, rgb(198 161 91 / 18%), rgb(198 161 91 / 6%)); box-shadow: inset 3px 0 var(--color-gold); }
+.nav-link.active svg,
+.tip-icon,
+.profile-edit-button { color: var(--color-gold); }
+.sidebar-tip { border-color: rgb(198 161 91 / 18%); background: rgb(198 161 91 / 8%); }
+.sidebar-tip p,
+.user-mini small { color: var(--color-muted-grey); }
+.tip-icon { background: rgb(198 161 91 / 14%); }
+.user-mini { border-color: rgb(241 239 233 / 16%); }
+.avatar { color: var(--color-near-black); background: var(--color-gold-soft); }
+
+.topbar,
+.auth-topbar,
+.mobile-nav { border-color: var(--line); background: color-mix(in srgb, var(--canvas) 88%, transparent); }
+.breadcrumb { color: var(--muted); }
+.breadcrumb strong { color: var(--ink); }
+.date-label,
+.icon-button,
+.icon-status,
+.date-pill { color: var(--muted); }
+.icon-button,
+.icon-status,
+.date-pill { border-color: var(--line); background: var(--surface); }
+.icon-button:hover,
+.date-pill:hover { border-color: var(--color-gold); background: var(--surface-soft); }
+.profile-topbar-button { color: var(--color-gold); }
+.logout-button { color: var(--color-danger); }
+
+.eyebrow,
+.section-accent,
+.stat-icon,
+.summary-icon,
+.achievement-progress,
+.achievement-date,
+.achievement-icon,
+.profile-topbar-button,
+.nutrition-link-button,
+.music-playlist-category,
+.music-empty > svg { color: var(--color-gold); }
+.welcome-row h1,
+.preview-heading h1,
+.page-content h1,
+.panel-heading h2,
+.workout-section-heading h2,
+.progress-panel-heading h2,
+.calorie-panel-heading h2,
+.nutrition-panel-heading h2,
+.fitness-panel-heading h2,
+.music-library-toolbar h2,
+.music-category-heading h2,
+.summary-copy strong,
+.summary-value,
+.stat-value,
+.workout-info strong,
+.water-copy strong,
+.diet-category-heading h2,
+.diet-meal-name,
+.fitness-metric-card > strong,
+.fitness-record-main strong,
+.running-heading h2,
+.running-history-heading h3,
+.running-metric strong,
+.running-live-time,
+.running-history-row strong,
+.running-history-row > span b { color: var(--ink); }
+.welcome-row h1 span { color: var(--color-gold); }
+.welcome-subtitle,
+.workout-page-subtitle,
+.panel-heading p,
+.workout-info span,
+.water-copy span,
+.summary-copy span,
+.stat-top,
+.stat-unit,
+.stat-foot,
+.chart-legend,
+.workout-section-heading p,
+.progress-panel-heading p,
+.calorie-panel-heading p,
+.nutrition-panel-heading p,
+.fitness-panel-heading p,
+.diet-category-heading p,
+.diet-meal-description,
+.diet-meal-meta,
+.fitness-metric-label,
+.fitness-record-main p,
+.running-heading p:last-child,
+.running-history-heading p,
+.running-manual-form p,
+.running-gps-note p,
+.running-live-label,
+.running-live-stats,
+.running-history-heading span,
+.running-history-row p,
+.running-history-row > span,
+.music-library-toolbar p,
+.music-category-heading p,
+.music-playlist-description,
+.music-platform-name { color: var(--muted); }
+
+.stat-card,
+.panel,
+.workout-card,
+.water-card,
+.progress-metric-card,
+.exercise-card,
+.exercise-video-card,
+.fitness-profile-item,
+.fitness-profile-identity,
+.music-playlist-card,
+.calorie-summary-card,
+.fitness-metric-card,
+.running-tracker,
+.running-live-card,
+.running-gps-note,
+.running-manual-form { border-color: var(--line); background: var(--surface); box-shadow: var(--shadow-card); }
+.workout-card,
+.water-card { background: var(--surface-soft); box-shadow: none; }
+.stat-icon,
+.summary-icon,
+.workout-session-icon,
+.bmi-heading-mark,
+.bmi-section-icon,
+.habit-feature-icon,
+.progress-metric-icon,
+.progress-profile-icon,
+.progress-panel-icon,
+.achievement-icon,
+.nutrition-panel-icon,
+.fitness-metric-icon,
+.fitness-panel-icon,
+.calorie-summary-icon,
+.calorie-panel-icon,
+.calorie-history-icon,
+.music-intro-icon,
+.running-metric-icon { color: var(--color-gold); background: var(--color-gold-soft); }
+.workout-art { color: var(--color-gold-soft); background: linear-gradient(145deg, var(--color-charcoal-soft), var(--color-near-black)); box-shadow: 0 8px 18px rgb(17 19 21 / 18%); }
+.workout-info small,
+.workout-progress-label b,
+.exercise-meta span,
+.water-percent,
+.water-goal-label,
+.day-dot.today { color: var(--color-gold); }
+.text-action,
+.preview-note,
+.workout-week-badge,
+.diet-picked-badge,
+.diet-food-label,
+.habit-percent-badge,
+.progress-profile-tag,
+.achievement-status.earned { color: var(--color-gold-strong); background: var(--color-gold-soft); }
+.text-action:hover { background: color-mix(in srgb, var(--color-gold-soft) 72%, var(--surface)); }
+.range-select,
+.workout-mode-toggle,
+.workout-difficulty-toggle,
+.diet-filter-group,
+.profile-dialog,
+.profile-cancel,
+.tracker-secondary-button,
+.secondary-button,
+.exercise-check,
+.exercise-replace-button,
+.exercise-replacement-picker button,
+.nutrition-icon-button,
+.nutrition-small-button,
+.nutrition-secondary-button,
+.calorie-edit-button,
+.fitness-secondary-button,
+.fitness-row-button,
+.music-filter-button,
+.music-favorite-button { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.range-select:hover,
+.secondary-button:hover,
+.tracker-secondary-button:hover:not(:disabled),
+.exercise-check:not([aria-pressed='true']):hover,
+.exercise-replace-button:hover,
+.icon-button:hover,
+.nutrition-icon-button:hover,
+.calorie-edit-button:hover,
+.fitness-row-button:hover,
+.music-filter-button:hover,
+.music-favorite-button:hover { border-color: var(--color-gold); background: var(--surface-soft); }
+.primary-button,
+.auth-submit,
+.nutrition-primary-button,
+.pricing-primary-action,
+.calorie-primary-button,
+.calorie-small-button,
+.fitness-primary-button,
+.running-primary-button,
+.running-finish-button,
+.music-listen-button { border-color: transparent; color: var(--button-primary-text); background: var(--button-primary); }
+.primary-button:hover,
+.auth-submit:hover,
+.nutrition-primary-button:hover,
+.calorie-primary-button:hover,
+.calorie-small-button:hover,
+.fitness-primary-button:hover,
+.running-primary-button:hover,
+.music-listen-button:hover { color: var(--button-primary-text); background: var(--button-primary-hover); }
+button:disabled { color: var(--disabled-text); background: var(--disabled-surface); }
+input,
+select,
+textarea,
+.exercise-video-search,
+.exercise-video-filters { border-color: var(--line); color: var(--ink); background: var(--surface-soft); }
+input::placeholder,
+textarea::placeholder { color: var(--disabled-text); }
+input:focus,
+select:focus,
+textarea:focus { border-color: var(--color-gold); box-shadow: 0 0 0 3px rgb(198 161 91 / 18%); }
+.workout-progress-track,
+.tracker-progress-track,
+.water-track,
+.activity-chart-column,
+.calorie-week-track { background: color-mix(in srgb, var(--line) 75%, transparent); }
+.workout-progress-track span,
+.tracker-progress-track > span,
+.water-progress-fill,
+.habit-progress-fill,
+.calorie-week-track > span,
+.activity-chart-bar { background: var(--color-gold); }
+.day-dot span { color: var(--color-gold-strong); background: var(--color-gold-soft); }
+.day-dot.done span { color: var(--button-primary-text); background: var(--color-gold); }
+.day-dot.today span { outline-color: var(--color-gold); }
+.water-icon { color: var(--color-water); background: var(--color-water-soft); }
+
+.auth-page {
+  background-color: var(--color-near-black);
+  background-image: linear-gradient(135deg, rgb(17 19 21 / 74%), rgb(17 19 21 / 48%)), url('/backgrounds/overview_section.png');
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.auth-topbar { background: color-mix(in srgb, var(--color-near-black) 82%, transparent); }
+.auth-brand { color: var(--color-warm-white); }
+.auth-card { border-color: rgb(198 161 91 / 30%); background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: var(--shadow-floating); backdrop-filter: blur(14px); }
+.auth-card-mark { color: var(--color-gold); background: var(--color-gold-soft); }
+.auth-card h1,
+.auth-field { color: var(--ink); }
+.auth-subtitle,
+.auth-demo-note { color: var(--muted); }
+.auth-switch a { color: var(--color-gold-strong); }
+.auth-error,
+.profile-save-error,
+.calorie-form-message,
+.fitness-form-message,
+.music-save-error { color: var(--color-danger); }
+.dashboard-disclaimer { color: var(--muted); }
+
+/* Water Intake keeps its existing structure and controls, but participates in
+   the same token system as the rest of the app. */
+.habits-page,
+body:has(.habits-page) { --forest: var(--color-near-black); --forest-deep: var(--color-near-black); --emerald: var(--color-gold); --mint: var(--color-gold-soft); --sage: var(--color-muted-grey); --ink: var(--theme-ink); --muted: var(--theme-muted); --line: var(--theme-line); --canvas: var(--theme-canvas); --surface: var(--theme-surface); --surface-soft: var(--theme-surface-soft); --focus-ring: var(--color-gold); }
+.habits-page .panel,
+.habits-page .water-card,
+.habits-page .habit-row { border-color: var(--line); background: var(--surface); box-shadow: var(--shadow-card); }
+.habits-page .water-feature-icon,
+.habits-page .habit-feature-icon { color: var(--color-gold); background: var(--color-gold-soft); }
+.habits-page .water-progress-fill,
+.habits-page .habit-progress-fill,
+.habits-page .habit-row.completed .habit-check { background: var(--color-gold); }
+.habits-page .water-add-button,
+.habits-page .habit-row.completed { border-color: var(--color-gold); color: var(--color-gold-strong); background: var(--color-gold-soft); }
+.habits-page .water-add-button:hover { background: color-mix(in srgb, var(--color-gold-soft) 72%, var(--surface)); }
+.habits-page .habit-row:hover { border-color: var(--color-gold); background: var(--surface-soft); }
+
+/* Fixed section photographs remain fixed while content scrolls. On portrait
+   phones, contain preserves the important subject and lets the token canvas
+   colour fill any intentional letterbox area. */
+.section-background { background-color: var(--color-near-black); background-size: cover; }
+.section-background::after { background: linear-gradient(135deg, rgb(17 19 21 / 60%), rgb(17 19 21 / 76%)); }
+.section-background-overview { background-position: center top; }
+.section-background-workout { background-position: 62% center; }
+.section-background-nutrition-calculator,
+.section-background-calories,
+.section-background-fitness-tracker,
+.section-background-water-intake { background-position: center center; }
+
+@media (max-width: 760px) {
+  .auth-page { background-size: contain; background-position: center top; background-color: var(--color-near-black); }
+  .section-background { background-size: contain; background-position: center center; }
+  .section-background-overview { background-position: center top; }
+  .section-background-workout { background-position: 62% center; }
+  .section-background::after { background: linear-gradient(180deg, rgb(17 19 21 / 48%), rgb(17 19 21 / 72%)); }
+  .page-content { max-width: 100%; overflow-x: hidden; }
+  .auth-content { min-width: 0; }
+}
+
+@media (max-width: 430px) {
+  .page-content { padding-right: 14px; padding-left: 14px; }
+  .panel { min-width: 0; }
+  .auth-card { padding: 26px 18px; }
+}
+
+/* The original shell layer used a more specific body:not(:has(...)) selector.
+   Keep that selector shape here so the central tokens win without changing
+   the navigation or page layout. */
+html body:not(:has(.habits-page)) .sidebar,
+html[data-theme='dark'] body:not(:has(.habits-page)) .sidebar { background: linear-gradient(180deg, var(--color-near-black), #181b1f 74%, var(--color-charcoal)); }
+html body:not(:has(.habits-page)) .brand-mark,
+html[data-theme='dark'] body:not(:has(.habits-page)) .brand-mark { color: var(--button-primary-text); background: var(--color-gold); box-shadow: 0 8px 18px rgb(198 161 91 / 22%); }
+html body:not(:has(.habits-page)) .brand-name span,
+html body:not(:has(.habits-page)) .nav-link.active svg,
+html body:not(:has(.habits-page)) .tip-icon,
+html body:not(:has(.habits-page)) .profile-edit-button,
+html[data-theme='dark'] body:not(:has(.habits-page)) .brand-name span,
+html[data-theme='dark'] body:not(:has(.habits-page)) .nav-link.active svg,
+html[data-theme='dark'] body:not(:has(.habits-page)) .tip-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .profile-edit-button { color: var(--color-gold); }
+html body:not(:has(.habits-page)) .nav-link,
+html[data-theme='dark'] body:not(:has(.habits-page)) .nav-link { color: #cbc7bf; }
+html body:not(:has(.habits-page)) .nav-link.active,
+html[data-theme='dark'] body:not(:has(.habits-page)) .nav-link.active { border-color: rgb(198 161 91 / 24%); background: linear-gradient(90deg, rgb(198 161 91 / 18%), rgb(198 161 91 / 6%)); box-shadow: inset 3px 0 var(--color-gold); }
+html body:not(:has(.habits-page)) .nav-group-label,
+html body:not(:has(.habits-page)) .sidebar-tip p,
+html body:not(:has(.habits-page)) .user-mini small,
+html[data-theme='dark'] body:not(:has(.habits-page)) .nav-group-label,
+html[data-theme='dark'] body:not(:has(.habits-page)) .sidebar-tip p,
+html[data-theme='dark'] body:not(:has(.habits-page)) .user-mini small { color: var(--color-muted-grey); }
+html body:not(:has(.habits-page)) .sidebar-tip,
+html[data-theme='dark'] body:not(:has(.habits-page)) .sidebar-tip { border-color: rgb(198 161 91 / 18%); background: rgb(198 161 91 / 8%); }
+html body:not(:has(.habits-page)) .topbar,
+html[data-theme='dark'] body:not(:has(.habits-page)) .topbar { border-color: var(--line); background: color-mix(in srgb, var(--canvas) 88%, transparent); }
+html body:not(:has(.habits-page)) .eyebrow,
+html body:not(:has(.habits-page)) .stat-icon,
+html body:not(:has(.habits-page)) .summary-icon,
+html body:not(:has(.habits-page)) .legend-dot,
+html body:not(:has(.habits-page)) .profile-topbar-button,
+html[data-theme='dark'] body:not(:has(.habits-page)) .eyebrow,
+html[data-theme='dark'] body:not(:has(.habits-page)) .stat-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .summary-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .legend-dot,
+html[data-theme='dark'] body:not(:has(.habits-page)) .profile-topbar-button { color: var(--color-gold); background: var(--color-gold-soft); }
+html body:not(:has(.habits-page)) .eyebrow,
+html body:not(:has(.habits-page)) .profile-topbar-button,
+html[data-theme='dark'] body:not(:has(.habits-page)) .eyebrow,
+html[data-theme='dark'] body:not(:has(.habits-page)) .profile-topbar-button { background: transparent; }
+html body:not(:has(.habits-page)) .legend-dot,
+html[data-theme='dark'] body:not(:has(.habits-page)) .legend-dot { background: var(--color-gold); }
+html body:not(:has(.habits-page)) .text-action,
+html[data-theme='dark'] body:not(:has(.habits-page)) .text-action { color: var(--color-gold-strong); background: var(--color-gold-soft); }
+html body:not(:has(.habits-page)) .workout-art,
+html[data-theme='dark'] body:not(:has(.habits-page)) .workout-art { background: linear-gradient(145deg, var(--color-charcoal-soft), var(--color-near-black)); }
+html body:not(:has(.habits-page)) .workout-info small,
+html[data-theme='dark'] body:not(:has(.habits-page)) .workout-info small { color: var(--color-gold); }
+html body:not(:has(.habits-page)) .date-pill svg,
+html[data-theme='dark'] body:not(:has(.habits-page)) .date-pill svg { color: var(--color-gold); }
+html body:not(:has(.habits-page)) .diet-page .eyebrow,
+html body:not(:has(.habits-page)) .nutrition-page .eyebrow,
+html body:not(:has(.habits-page)) .workout-page .eyebrow,
+html body:not(:has(.habits-page)) .progress-page .eyebrow,
+html body:not(:has(.habits-page)) .membership-page .eyebrow,
+html body:not(:has(.habits-page)) .music-page .eyebrow,
+html[data-theme='dark'] body:not(:has(.habits-page)) .diet-page .eyebrow,
+html[data-theme='dark'] body:not(:has(.habits-page)) .nutrition-page .eyebrow,
+html[data-theme='dark'] body:not(:has(.habits-page)) .workout-page .eyebrow,
+html[data-theme='dark'] body:not(:has(.habits-page)) .progress-page .eyebrow,
+html[data-theme='dark'] body:not(:has(.habits-page)) .membership-page .eyebrow,
+html[data-theme='dark'] body:not(:has(.habits-page)) .music-page .eyebrow { color: var(--color-gold); }
+html body:not(:has(.habits-page)) .diet-page .diet-summary-icon,
+html body:not(:has(.habits-page)) .nutrition-page .nutrition-panel-icon,
+html body:not(:has(.habits-page)) .workout-page .workout-session-icon,
+html body:not(:has(.habits-page)) .progress-page .progress-metric-icon,
+html body:not(:has(.habits-page)) .progress-page .progress-panel-icon,
+html body:not(:has(.habits-page)) .membership-page .membership-current-icon,
+html body:not(:has(.habits-page)) .membership-page .pricing-icon,
+html body:not(:has(.habits-page)) .membership-page .partnership-icon,
+html body:not(:has(.habits-page)) .membership-page .dashboard-membership-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .diet-page .diet-summary-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .nutrition-page .nutrition-panel-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .workout-page .workout-session-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .progress-page .progress-metric-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .progress-page .progress-panel-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .membership-page .membership-current-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .membership-page .pricing-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .membership-page .partnership-icon,
+html[data-theme='dark'] body:not(:has(.habits-page)) .membership-page .dashboard-membership-icon { color: var(--color-gold); background: var(--color-gold-soft); }
+html body:not(:has(.habits-page)) .diet-page .diet-category-heading h2,
+html body:not(:has(.habits-page)) .nutrition-page h1,
+html body:not(:has(.habits-page)) .nutrition-page h2,
+html[data-theme='dark'] body:not(:has(.habits-page)) .diet-page .diet-category-heading h2,
+html[data-theme='dark'] body:not(:has(.habits-page)) .nutrition-page h1,
+html[data-theme='dark'] body:not(:has(.habits-page)) .nutrition-page h2 { color: var(--ink); }
+html body:not(:has(.habits-page)) .diet-page .panel,
+html body:not(:has(.habits-page)) .nutrition-page .panel,
+html[data-theme='dark'] body:not(:has(.habits-page)) .diet-page .panel,
+html[data-theme='dark'] body:not(:has(.habits-page)) .nutrition-page .panel { border-color: var(--line); background: var(--surface); }
+html body:not(:has(.habits-page)) .workout-page .panel,
+html body:not(:has(.habits-page)) .progress-page .panel,
+html body:not(:has(.habits-page)) .membership-page .panel,
+html[data-theme='dark'] body:not(:has(.habits-page)) .workout-page .panel,
+html[data-theme='dark'] body:not(:has(.habits-page)) .progress-page .panel,
+html[data-theme='dark'] body:not(:has(.habits-page)) .membership-page .panel { border-color: var(--line); }
+
+html[data-theme='dark'] .habits-page,
+html[data-theme='dark'] body:has(.habits-page) { --ink: var(--color-warm-white); --muted: #b7b3aa; --line: #3b3e43; --canvas: var(--color-near-black); --surface: var(--color-charcoal); --surface-soft: var(--color-charcoal-raised); --shadow-card: 0 14px 34px rgb(0 0 0 / 28%); --focus-ring: var(--color-gold-hover); }
+
 .page-content.dashboard-page,
 .page-content.workout-page,
 .page-content.nutrition-calculator-page,
@@ -2335,4 +2763,124 @@ body:not(:has(.habits-page)) .main-area {
   z-index: 1;
   background-color: transparent;
   background-image: none;
+}
+
+/* Final theme refinements: keep the existing layout and data contracts while
+   resolving the remaining legacy accents at the cascade boundary. */
+.page-content:not(.habits-page) {
+  --section-accent: var(--color-gold);
+  --section-accent-strong: var(--color-gold-strong);
+  --section-soft: var(--color-gold-soft);
+  --section-line: var(--line);
+}
+.auth-page {
+  background-image: linear-gradient(135deg, rgb(17 19 21 / 74%), rgb(17 19 21 / 48%)), url('/backgrounds/login.png');
+}
+
+/* Completion progress is a semantic ramp: red at 0%, yellow at 50%, green at
+   100%. The percentage is supplied by the existing completion calculation. */
+.workout-page .workout-progress-track span,
+.habits-page .habit-progress-fill {
+  background: hsl(calc(var(--progress-percent, 0) * 1.2) var(--progress-saturation) var(--progress-lightness));
+  transition: width .25s ease, background-color .25s ease;
+}
+.workout-page .workout-progress-label b,
+.habits-page .habit-progress-label strong { color: hsl(calc(var(--progress-percent, 0) * 1.2) var(--progress-saturation) var(--progress-lightness)); }
+
+/* Water is the one intentionally blue progress system, including the compact
+   dashboard card and the full Water Intake tracker. */
+.water-icon,
+.water-feature-icon,
+.water-tracker-panel .water-goal-label,
+.water-tracker-panel .water-add-label { color: var(--color-water); }
+.water-icon,
+.water-feature-icon { background: var(--color-water-soft); }
+.habits-page .water-feature-icon { color: var(--color-water); background: var(--color-water-soft); }
+.water-tracker-panel .eyebrow { color: var(--color-water); background: transparent; }
+.water-track,
+.water-tracker-panel .tracker-progress-track { background: var(--color-water-track); }
+.water-track span,
+.water-tracker-panel .water-progress-fill {
+  background: linear-gradient(90deg, var(--color-water-progress-start), var(--color-water-progress-end));
+}
+.water-tracker-panel .water-add-button {
+  border-color: color-mix(in srgb, var(--color-water) 34%, var(--line));
+  color: var(--color-water);
+  background: color-mix(in srgb, var(--color-water-soft) 62%, var(--surface));
+}
+.water-tracker-panel .water-add-button:hover {
+  border-color: var(--color-water);
+  background: color-mix(in srgb, var(--color-water-soft) 82%, var(--surface));
+}
+.water-tracker-panel .water-total-row strong,
+.water-tracker-panel .water-remaining { color: var(--ink); }
+.water-tracker-panel .water-total-row > div span,
+.water-tracker-panel .water-remaining { color: var(--muted); }
+.section-background-water-intake::after {
+  background: linear-gradient(135deg, rgb(17 19 21 / 42%), rgb(29 92 132 / 38%), rgb(17 19 21 / 58%));
+}
+
+/* Green remains reserved for actual completion/success states. */
+.exercise-card.completed,
+.habit-row.completed { border-color: color-mix(in srgb, var(--color-success) 56%, var(--line)); background: var(--color-success-soft); }
+.exercise-check[aria-pressed='true'],
+.habit-row.completed .habit-check { border-color: var(--color-success); color: var(--color-near-black); background: var(--color-success); }
+.workout-day-button.is-done .workout-day-status,
+.achievement-status.earned { color: var(--color-success); }
+
+/* Selected controls use a small gold signal; primary actions stay charcoal. */
+.workout-page .workout-mode-toggle button.active,
+.workout-page .workout-difficulty-toggle button.active,
+.diet-page .diet-filter-group button.active,
+.exercise-video-filters button.active {
+  border-color: var(--color-gold);
+  color: var(--button-primary-text);
+  background: var(--color-gold);
+}
+.workout-equipment-option.selected,
+.exercise-replacement-picker button.selected {
+  border-color: var(--color-gold);
+  color: var(--color-gold-strong);
+  background: var(--color-gold-soft);
+}
+.workout-equipment-option.selected .workout-equipment-check { border-color: var(--color-gold); background: var(--color-gold); }
+.membership-page .pricing-card.premium { border-color: var(--color-gold); background: linear-gradient(145deg, var(--surface), var(--color-gold-soft)); }
+.dashboard-membership { border-color: var(--line); background: linear-gradient(100deg, var(--surface), var(--color-gold-soft)); }
+.dashboard-membership-icon,
+.rewards-intro-icon { color: var(--color-gold); background: var(--color-gold-soft); }
+.workout-category-badge.strength,
+.exercise-video-library-action,
+.exercise-video-link,
+.exercise-video-tags span,
+.workout-alternatives li strong,
+.exercise-number,
+.habit-row-icon,
+.calorie-source-badge.manual { color: var(--color-gold-strong); background: var(--color-gold-soft); }
+.exercise-video-link { border-color: var(--line); }
+.exercise-video-link:hover { border-color: var(--color-gold); background: var(--color-gold-soft); }
+.activity-chart-day.completed .activity-chart-bar { background: var(--color-success); }
+.achievement-pending { color: var(--color-gold-strong); }
+.logout-button { color: var(--muted); }
+.logout-button:hover { color: var(--color-danger); }
+
+/* Legacy section-specific green accents now use the shared charcoal/gold
+   system without changing any page structure. */
+html body:not(:has(.habits-page)) .workout-page .workout-session-icon,
+html body:not(:has(.habits-page)) .progress-page .progress-metric-icon,
+html body:not(:has(.habits-page)) .progress-page .progress-panel-icon,
+html body:not(:has(.habits-page)) .nutrition-page .nutrition-panel-icon,
+html body:not(:has(.habits-page)) .fitness-page .fitness-panel-icon,
+html body:not(:has(.habits-page)) .calorie-page .calorie-panel-icon {
+  color: var(--color-gold);
+  background: var(--color-gold-soft);
+}
+html body:not(:has(.habits-page)) .workout-page .eyebrow,
+html body:not(:has(.habits-page)) .progress-page .eyebrow,
+html body:not(:has(.habits-page)) .nutrition-page .eyebrow,
+html body:not(:has(.habits-page)) .fitness-page .eyebrow,
+html body:not(:has(.habits-page)) .calorie-page .eyebrow,
+html body:not(:has(.habits-page)) .music-page .eyebrow { color: var(--color-gold); }
+
+@media (max-width: 760px) {
+  .auth-page { background-size: contain; background-position: center top; }
 }

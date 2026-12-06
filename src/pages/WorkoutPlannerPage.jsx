@@ -150,7 +150,7 @@ function WorkoutProgress({ completed, total, hasScheduledWorkout }) {
   return (
     <div className="workout-progress-block">
       <div className="workout-progress-label"><span><Target size={14} /> Workout Progress</span><strong>{total && completed === total ? 'Workout Completed!' : total ? `${completed} / ${total} exercises completed` : hasScheduledWorkout ? 'No matching exercises' : 'Rest day'} <b>{percent}%</b></strong></div>
-      <div className="workout-progress-track" role="progressbar" aria-label="Daily workout completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{ width: `${percent}%` }} /></div>
+      <div className="workout-progress-track" role="progressbar" aria-label="Daily workout completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{ width: `${percent}%`, '--progress-percent': percent }} /></div>
     </div>
   )
 }

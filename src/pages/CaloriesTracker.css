@@ -2,7 +2,7 @@
 .calorie-page-heading h1 { margin: 0; color: var(--ink); font-size: clamp(26px, 3vw, 33px); font-weight: 650; letter-spacing: -1.2px; line-height: 1.2; }
 .calorie-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
 .calorie-summary-card { display: grid; min-width: 0; grid-template-columns: 35px 1fr; align-items: center; gap: 0 10px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: var(--shadow-card); }
-.calorie-summary-icon, .calorie-panel-icon, .calorie-history-icon { display: grid; flex: 0 0 auto; place-items: center; border-radius: 10px; color: #34734a; background: #edf5ee; }
+.calorie-summary-icon, .calorie-panel-icon, .calorie-history-icon { display: grid; flex: 0 0 auto; place-items: center; border-radius: 10px; color: var(--color-gold); background: var(--color-gold-soft); }
 .calorie-summary-icon { width: 35px; height: 35px; grid-row: span 3; }
 .calorie-summary-label { color: var(--muted); font-size: 10px; }
 .calorie-summary-card > strong { margin-top: 5px; color: var(--ink); font-size: 23px; font-weight: 700; letter-spacing: -.5px; }
@@ -19,13 +19,13 @@
 .calorie-input-unit { position: relative; display: block; }
 .calorie-input-unit input { padding-right: 58px; }
 .calorie-input-unit > span { position: absolute; top: 50%; right: 10px; color: var(--muted); font-size: 9px; font-weight: 450; transform: translateY(-50%); }
-.calorie-estimate-preview { display: flex; min-height: 43px; grid-column: 1 / -1; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid #e6efe7; border-radius: 8px; color: var(--muted); background: #f7faf7; font-size: 10px; line-height: 1.45; }
-.calorie-estimate-preview svg { flex: 0 0 auto; color: #41845c; }
+.calorie-estimate-preview { display: flex; min-height: 43px; grid-column: 1 / -1; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: var(--surface-soft); font-size: 10px; line-height: 1.45; }
+.calorie-estimate-preview svg { flex: 0 0 auto; color: var(--color-gold); }
 .calorie-estimate-preview strong { color: var(--ink); }
 .calorie-estimate-preview a { color: var(--emerald); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .calorie-form-message { grid-column: 1 / -1; margin: 0; color: #a3483d; font-size: 10px; line-height: 1.5; }
-.calorie-primary-button { display: inline-flex; min-height: 39px; grid-column: 1 / -1; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 8px; color: #fff; background: #286341; font-size: 10px; font-weight: 650; cursor: pointer; }
-.calorie-primary-button:hover { background: #1e5034; }
+.calorie-primary-button { display: inline-flex; min-height: 39px; grid-column: 1 / -1; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 8px; color: var(--button-primary-text); background: var(--button-primary); font-size: 10px; font-weight: 650; cursor: pointer; }
+.calorie-primary-button:hover { background: var(--button-primary-hover); }
 .calorie-method-note { margin: 12px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
 .calorie-met-details { margin-top: 11px; border-top: 1px solid var(--line); padding-top: 10px; }
 .calorie-met-details summary { color: var(--emerald); font-size: 10px; font-weight: 650; cursor: pointer; }
@@ -39,7 +39,7 @@
 .calorie-week-day { display: grid; min-width: 0; height: 100%; grid-template-rows: 17px 1fr 19px; justify-items: center; align-items: end; gap: 4px; color: var(--muted); font-size: 9px; }
 .calorie-week-day > strong { color: var(--muted); font-size: 8px; font-weight: 550; }
 .calorie-week-track { display: flex; width: min(100%, 24px); height: 100%; align-items: end; overflow: hidden; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--line) 55%, transparent); }
-.calorie-week-track > span { display: block; width: 100%; border-radius: 5px 5px 0 0; background: #4a8960; transition: height .2s ease; }
+.calorie-week-track > span { display: block; width: 100%; border-radius: 5px 5px 0 0; background: var(--color-gold); transition: height .2s ease; }
 .calorie-history-panel { margin-top: 15px; }
 .calorie-history-list { margin-top: 12px; }
 .calorie-history-row { display: flex; min-width: 0; align-items: center; gap: 11px; padding: 12px 0; border-top: 1px solid var(--line); }
@@ -50,7 +50,7 @@
 .calorie-history-main > p { margin: 4px 0 0; color: var(--muted); font-size: 9px; }
 .calorie-history-duration { display: inline-block; margin-top: 5px; color: var(--muted); font-size: 9px; }
 .calorie-source-badge { padding: 3px 6px; border-radius: 20px; font-size: 8px; font-weight: 650; }
-.calorie-source-badge.manual { color: #3a7049; background: #edf5ee; }
+.calorie-source-badge.manual { color: var(--color-gold-strong); background: var(--color-gold-soft); }
 .calorie-source-badge.workout { color: #6a688c; background: #f0eff7; }
 .calorie-source-badge.smartwatch { color: #785d2b; background: #f7f1e4; }
 .calorie-history-result { min-width: 75px; text-align: right; }
@@ -62,7 +62,7 @@
 .calorie-duration-edit { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; margin-top: 8px; }
 .calorie-duration-edit label { width: min(100%, 145px); font-size: 9px; }
 .calorie-duration-edit input { height: 33px; }
-.calorie-small-button { min-height: 31px; padding: 0 9px; border: 1px solid #286341; border-radius: 7px; color: #fff; background: #286341; font-size: 9px; font-weight: 650; cursor: pointer; }
+.calorie-small-button { min-height: 31px; padding: 0 9px; border: 1px solid var(--button-primary); border-radius: 7px; color: var(--button-primary-text); background: var(--button-primary); font-size: 9px; font-weight: 650; cursor: pointer; }
 .calorie-small-button.secondary { border-color: var(--line); color: var(--muted); background: var(--surface); }
 .calorie-history-empty { margin: 17px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
 .calorie-intake-panel { margin-top: 15px; }
@@ -86,14 +86,14 @@ html[data-theme='dark'] .calorie-duration-edit input {
 }
 html[data-theme='dark'] .calorie-estimate-preview {
   border-color: var(--line);
-  background: #202e24;
+  background: var(--surface-soft);
 }
-html[data-theme='dark'] .calorie-intake-total { border-color: var(--line); background: #17211a; }
+html[data-theme='dark'] .calorie-intake-total { border-color: var(--line); background: var(--surface-soft); }
 html[data-theme='dark'] .calorie-estimate-preview strong,
 html[data-theme='dark'] .calorie-history-result strong { color: var(--ink); }
 html[data-theme='dark'] .calorie-met-table th,
 html[data-theme='dark'] .calorie-met-table td { border-color: var(--line); }
-html[data-theme='dark'] .calorie-source-badge.manual { color: #a7d8af; background: #263a2b; }
+html[data-theme='dark'] .calorie-source-badge.manual { color: var(--color-gold); background: var(--color-gold-soft); }
 html[data-theme='dark'] .calorie-source-badge.workout { color: #c5b9e8; background: #332f43; }
 html[data-theme='dark'] .calorie-source-badge.smartwatch { color: #e8d5a8; background: #403525; }
 
