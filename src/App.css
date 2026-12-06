@@ -1741,6 +1741,30 @@ input, select, textarea { min-height: 42px; }
 .stat-card, .panel, .workout-card, .water-card { border-radius: var(--radius-md); }
 .panel-heading p, .workout-section-heading p, .workout-session-title > div > p:last-child { line-height: 1.5; }
 
+/* The first-level headings sit directly on the photographs; cards retain
+   their existing surfaces and contrast below them. */
+.dashboard-page .welcome-row h1,
+.workout-page .workout-page-heading h1,
+.calorie-page .calorie-page-heading h1,
+.fitness-page .fitness-page-heading h1 {
+  color: #f4fbf5;
+  text-shadow: 0 1px 12px rgb(5 28 18 / 55%);
+}
+
+.dashboard-page .eyebrow,
+.workout-page .workout-page-heading .eyebrow,
+.calorie-page .calorie-page-heading .eyebrow,
+.fitness-page .fitness-page-heading .eyebrow {
+  color: #b5dfbd;
+}
+
+.dashboard-page .welcome-subtitle,
+.workout-page .workout-page-heading .workout-page-subtitle,
+.calorie-page .calorie-page-heading .workout-page-subtitle,
+.fitness-page .fitness-page-heading .workout-page-subtitle {
+  color: rgb(239 249 241 / 88%);
+}
+
 /* FitLife visual system: global blue/orange identity with section-owned tokens. */
 .page-content:not(.habits-page) { --section-accent: #2f7d5b; --section-accent-strong: #142f25; --section-soft: #e3f4e7; --section-surface: var(--surface); --section-surface-strong: var(--surface); --section-line: var(--line); }
 .diet-page, .nutrition-page { --section-accent: #557c62; --section-accent-strong: #294f3e; --section-soft: #eef3e7; --section-surface: #fffdf9; --section-surface-strong: #fffaf2; --section-line: #e8ddd0; }
@@ -2190,4 +2214,125 @@ html[data-theme='dark'] body:not(:has(.habits-page)) .membership-page .panel { b
   body:not(:has(.habits-page)) .calorie-page-heading { align-items: flex-start; }
   body:not(:has(.habits-page)) .date-pill { padding: 8px 9px; font-size: 0; }
   body:not(:has(.habits-page)) .date-pill svg { margin: 0; }
+}
+
+/* Fixed section photographs. The layer is sized to the visible content window
+   and remains outside the scrolling content tree. */
+.main-area {
+  --section-background-left: 252px;
+  --section-background-top: 76px;
+  --section-background-bottom: 0px;
+}
+
+body:not(:has(.habits-page)) .main-area {
+  --section-background-left: 264px;
+}
+
+@media (max-width: 1100px) {
+  body:has(.habits-page) .main-area { --section-background-left: 218px; }
+  body:not(:has(.habits-page)) .main-area { --section-background-left: 232px; }
+}
+
+@media (max-width: 880px) {
+  body:has(.habits-page) .main-area,
+  body:not(:has(.habits-page)) .main-area {
+    --section-background-left: 0px;
+    --section-background-bottom: 76px;
+    --section-background-top: 68px;
+  }
+}
+
+@media (max-width: 760px) {
+  body:has(.habits-page) .main-area,
+  body:not(:has(.habits-page)) .main-area {
+    --section-background-top: 62px;
+    --section-background-bottom: 76px;
+  }
+}
+
+.section-background {
+  position: fixed;
+  z-index: 0;
+  top: var(--section-background-top);
+  right: 0;
+  bottom: var(--section-background-bottom);
+  left: var(--section-background-left);
+  pointer-events: none;
+  background-color: var(--canvas);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+.section-background::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.section-background-overview {
+  background-image: url('/backgrounds/overview_section.png');
+  background-position: center top;
+}
+
+.section-background-overview::after {
+  background: linear-gradient(180deg, rgb(7 40 28 / 84%) 0%, rgb(9 48 32 / 66%) 45%, rgb(8 31 24 / 78%) 100%);
+}
+
+.section-background-workout {
+  background-image: url('/backgrounds/workout_section.jpg');
+  background-position: 68% center;
+}
+
+.section-background-workout::after {
+  background: linear-gradient(115deg, rgb(9 30 22 / 73%) 0%, rgb(15 52 35 / 58%) 52%, rgb(5 20 15 / 82%) 100%);
+}
+
+.section-background-nutrition-calculator {
+  background-image: url('/backgrounds/nutrition_calculator_section.jpeg');
+  background-position: center center;
+}
+
+.section-background-nutrition-calculator::after {
+  background: linear-gradient(135deg, rgb(31 75 48 / 62%) 0%, rgb(114 157 101 / 28%) 52%, rgb(241 247 230 / 48%) 100%);
+}
+
+.section-background-calories {
+  background-image: url('/backgrounds/calories_section.jpg');
+  background-position: center center;
+}
+
+.section-background-calories::after {
+  background: linear-gradient(180deg, rgb(16 35 29 / 60%) 0%, rgb(21 52 38 / 48%) 50%, rgb(9 29 23 / 68%) 100%);
+}
+
+.section-background-fitness-tracker {
+  background-image: url('/backgrounds/fitness_tracker_section.jpg');
+  background-position: center center;
+}
+
+.section-background-fitness-tracker::after {
+  background: linear-gradient(120deg, rgb(13 39 29 / 72%) 0%, rgb(26 75 49 / 50%) 55%, rgb(7 27 21 / 76%) 100%);
+}
+
+.section-background-water-intake {
+  background-image: url('/backgrounds/waterintake_section.jpg');
+  background-position: center center;
+}
+
+.section-background-water-intake::after {
+  background: linear-gradient(135deg, rgb(223 245 239 / 78%) 0%, rgb(209 240 233 / 55%) 50%, rgb(239 250 244 / 82%) 100%);
+}
+
+.page-content.dashboard-page,
+.page-content.workout-page,
+.page-content.nutrition-calculator-page,
+.page-content.calorie-page,
+.page-content.fitness-page,
+.page-content.habits-page {
+  position: relative;
+  z-index: 1;
+  background-color: transparent;
+  background-image: none;
 }

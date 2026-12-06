@@ -54,12 +54,22 @@ const moreNavigation = navigation.filter(({ path }) => !primaryNavigation.some((
 
 const currentTitle = (pathname) => navigation.find((item) => item.path === pathname)?.label ?? 'Overview'
 
+const sectionBackgrounds = {
+  '/': 'overview',
+  '/workouts': 'workout',
+  '/nutrition-calculator': 'nutrition-calculator',
+  '/calories': 'calories',
+  '/fitness-tracker': 'fitness-tracker',
+  '/habits': 'water-intake',
+}
+
 function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><Activity size={19} strokeWidth={2.2} /></span>
 }
 
 export default function AppLayout() {
   const { pathname } = useLocation()
+  const sectionBackground = sectionBackgrounds[pathname]
   const navigate = useNavigate()
   const { logout } = useAuth()
   const { profile, updateProfile, profileStorageError } = useAppData()
@@ -171,7 +181,8 @@ export default function AppLayout() {
         <div className="user-mini"><ProfileAvatar avatar={profile.avatar} size={34} className="user-avatar" /><span className="user-mini-copy"><strong>{profile.name}</strong><small>{membership.plan} membership</small></span><button className="profile-edit-button" type="button" aria-label="Edit profile" title="Edit profile" onClick={openProfileEditor}><CircleUserRound size={15} /></button></div>
       </aside>
 
-      <main id="main-content" className="main-area">
+      <main id="main-content" className={`main-area${sectionBackground ? ` main-area-${sectionBackground}` : ''}`}>
+        {sectionBackground && <div className={`section-background section-background-${sectionBackground}`} aria-hidden="true" />}
         <header className="topbar">
           <NavLink className="mobile-brand" to="/" aria-label="FitLife overview"><BrandMark />fitlife</NavLink>
           <div className="breadcrumb">Workspace <span aria-hidden="true"> / </span> <strong>{currentTitle(pathname)}</strong></div>

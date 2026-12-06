@@ -149,7 +149,7 @@ export default function DashboardPage() {
   ]
 
   return (
-    <div className="page-content">
+    <div className="page-content dashboard-page">
       <section className="welcome-row"><div><p className="eyebrow">{formatToday({ year: 'numeric' })}</p><h1>Good morning, {firstName} <span>✦</span></h1><p className="welcome-subtitle">Your focus: {profile.goal}. Let’s make today count.</p></div><div className="date-pill"><Sparkles size={14} /> Week · {weekly.completedWorkouts} workouts · Month · {monthly.completedWorkouts} workouts</div></section>
       <section className="stats-grid" aria-label="Today's fitness statistics">{dashboardStats.map((stat) => <StatCard key={stat.label} stat={stat} />)}</section>
       <section className="dashboard-membership panel" aria-label="Current membership">
