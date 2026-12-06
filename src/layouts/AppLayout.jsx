@@ -1,4 +1,4 @@
-import { Activity, Bell, CalendarDays, ChartNoAxesCombined, CircleUserRound, Calculator, Droplets, Dumbbell, Flame, House, LogOut, MoreHorizontal, Moon, Sun, Watch, X } from 'lucide-react'
+import { Activity, BadgeCheck, Bell, CalendarDays, ChartNoAxesCombined, CircleUserRound, Calculator, Droplets, Dumbbell, Flame, House, LogOut, MoreHorizontal, Moon, Sun, Watch, X } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAppData } from '../hooks/useAppData.js'
@@ -39,6 +39,7 @@ const navigationGroups = [
     label: 'More',
     items: [
       { label: 'BMI & profile', path: '/bmi-profile', icon: CircleUserRound },
+      { label: 'Membership', path: '/membership', icon: BadgeCheck },
     ],
   },
 ]

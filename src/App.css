@@ -2781,11 +2781,12 @@ html[data-theme='dark'] body:has(.habits-page) { --ink: var(--color-warm-white);
    100%. The percentage is supplied by the existing completion calculation. */
 .workout-page .workout-progress-track span,
 .habits-page .habit-progress-fill {
-  background: hsl(calc(var(--progress-percent, 0) * 1.2) var(--progress-saturation) var(--progress-lightness));
-  transition: width .25s ease, background-color .25s ease;
+  background: hsl(var(--progress-hue, 0deg) var(--progress-saturation) var(--progress-lightness));
+  transition: width .25s ease, background .25s ease;
 }
 .workout-page .workout-progress-label b,
-.habits-page .habit-progress-label strong { color: hsl(calc(var(--progress-percent, 0) * 1.2) var(--progress-saturation) var(--progress-lightness)); }
+.habits-page .habit-progress-label strong,
+.habits-page .habit-percent-badge { color: hsl(var(--progress-hue, 0deg) var(--progress-saturation) var(--progress-lightness)); }
 
 /* Water is the one intentionally blue progress system, including the compact
    dashboard card and the full Water Intake tracker. */
@@ -2883,4 +2884,176 @@ html body:not(:has(.habits-page)) .music-page .eyebrow { color: var(--color-gold
 
 @media (max-width: 760px) {
   .auth-page { background-size: contain; background-position: center top; }
+}
+
+/* Final audit boundary: shared tokens win over legacy section overrides. */
+.auth-page {
+  background-color: var(--color-near-black);
+  background-image: linear-gradient(135deg, rgb(17 19 21 / 58%), rgb(17 19 21 / 42%)), url('/backgrounds/login.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+html[data-theme='dark'] .auth-page {
+  background-color: var(--color-near-black);
+  background-image: linear-gradient(135deg, rgb(17 19 21 / 66%), rgb(17 19 21 / 48%)), url('/backgrounds/login.png');
+}
+
+.workout-page .workout-progress-track,
+.habits-page .tracker-progress-track:not(.water-progress-track) { background: color-mix(in srgb, var(--line) 75%, transparent); }
+
+.workout-page .workout-progress-track span,
+.habits-page .habit-progress-fill { background-color: hsl(var(--progress-hue, 0deg) var(--progress-saturation) var(--progress-lightness)); }
+
+.workout-page .workout-day-button.selected,
+.exercise-replacement-picker button.selected,
+.workout-equipment-option.selected {
+  border-color: var(--color-gold);
+  color: var(--color-gold-strong);
+  background: var(--color-gold-soft);
+}
+
+.workout-page .workout-day-button.is-done {
+  border-color: color-mix(in srgb, var(--color-success) 56%, var(--line));
+  background: var(--color-success-soft);
+}
+
+.nav-link:hover,
+.mobile-nav a:hover,
+.mobile-more-links a:hover,
+.mobile-more-trigger:hover,
+.icon-button:hover,
+.logout-button:hover,
+.secondary-button:hover,
+.tracker-secondary-button:hover:not(:disabled),
+.exercise-check:not([aria-pressed='true']):hover,
+.exercise-replace-button:hover,
+.nutrition-icon-button:hover,
+.nutrition-small-button:hover,
+.nutrition-secondary-button:hover,
+.calorie-edit-button:hover,
+.fitness-row-button:hover,
+.music-filter-button:hover,
+.music-favorite-button:hover,
+.profile-edit-button:hover,
+.workout-mode-toggle button:not(.active):hover,
+.workout-difficulty-toggle button:not(.active):hover,
+.diet-filter-group button:not(.active):hover,
+.exercise-video-filters button:not(.active):hover,
+.workout-equipment-option:hover,
+.exercise-replacement-picker button:hover,
+.pricing-secondary-action:hover,
+.premium-option:hover,
+.bmi-save-button:hover:not(:disabled),
+.diet-log-button:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.nav-link:hover { color: var(--color-warm-white); }
+
+.text-action:hover,
+.preview-note,
+.habit-row:hover,
+.nutrition-search-result:hover { border-color: var(--color-border-strong); color: var(--ink); background: var(--surface-soft); }
+
+.bmi-save-button,
+.diet-log-button,
+.pricing-secondary-action,
+.premium-option,
+.profile-setup-equipment-grid button,
+.mobile-more-trigger { border-color: var(--line); color: var(--ink); background: var(--surface); }
+
+.profile-setup-equipment-grid button.selected,
+.premium-option.selected,
+.pricing-current-label,
+.demo-code-list code {
+  border-color: var(--color-gold);
+  color: var(--color-gold-strong);
+  background: var(--color-gold-soft);
+}
+
+.diet-missing-recipe button:hover,
+.diet-calculator-link:hover,
+.nutrition-link-button:hover { color: var(--color-gold-strong); }
+
+.auth-field input:focus,
+.bmi-input-wrap input:focus,
+.redemption-input-row input:focus,
+textarea:focus,
+input:focus,
+select:focus { border-color: var(--color-gold); box-shadow: 0 0 0 3px rgb(198 161 91 / 18%); }
+
+.auth-submit,
+.primary-button,
+.nutrition-primary-button,
+.pricing-primary-action,
+.calorie-primary-button,
+.calorie-small-button,
+.fitness-primary-button,
+.running-primary-button,
+.music-listen-button { color: var(--button-primary-text); background: var(--button-primary); }
+
+.auth-submit:hover,
+.primary-button:hover,
+.nutrition-primary-button:hover,
+.pricing-primary-action:hover,
+.calorie-primary-button:hover,
+.calorie-small-button:hover,
+.fitness-primary-button:hover,
+.running-primary-button:hover,
+.music-listen-button:hover { color: var(--button-primary-text); background: var(--button-primary-hover); }
+
+.page-content:not(.habits-page) .panel,
+.page-content:not(.habits-page) .stat-card,
+.page-content:not(.habits-page) .progress-metric-card,
+.page-content:not(.habits-page) .workout-card,
+.page-content:not(.habits-page) .fitness-profile-item,
+.page-content:not(.habits-page) .fitness-profile-identity,
+.page-content:not(.habits-page) .music-playlist-card,
+.page-content:not(.habits-page) .calorie-summary-card,
+.page-content:not(.habits-page) .fitness-metric-card { border-color: var(--line); background: var(--surface); }
+
+.page-content:not(.habits-page) .workout-card,
+.page-content:not(.habits-page) .water-card { background: var(--surface-soft); }
+
+html[data-theme='dark'] .sidebar,
+html[data-theme='dark'] .topbar,
+html[data-theme='dark'] .mobile-nav {
+  background: color-mix(in srgb, var(--color-near-black) 88%, var(--color-charcoal));
+}
+
+html[data-theme='dark'] .nav-link:hover,
+html[data-theme='dark'] .mobile-nav a:hover,
+html[data-theme='dark'] .mobile-more-links a:hover,
+html[data-theme='dark'] .mobile-more-trigger:hover,
+html[data-theme='dark'] .icon-button:hover,
+html[data-theme='dark'] .secondary-button:hover,
+html[data-theme='dark'] .tracker-secondary-button:hover:not(:disabled),
+html[data-theme='dark'] .exercise-check:not([aria-pressed='true']):hover,
+html[data-theme='dark'] .exercise-replace-button:hover,
+html[data-theme='dark'] .profile-edit-button:hover,
+html[data-theme='dark'] .workout-mode-toggle button:not(.active):hover,
+html[data-theme='dark'] .workout-difficulty-toggle button:not(.active):hover,
+html[data-theme='dark'] .diet-filter-group button:not(.active):hover,
+html[data-theme='dark'] .exercise-video-filters button:not(.active):hover,
+html[data-theme='dark'] .pricing-secondary-action:hover,
+html[data-theme='dark'] .premium-option:hover,
+html[data-theme='dark'] .bmi-save-button:hover:not(:disabled),
+html[data-theme='dark'] .diet-log-button:hover:not(:disabled) {
+  color: var(--color-warm-white);
+  background: var(--color-charcoal-soft);
+}
+
+html[data-theme='dark'] .workout-page .workout-day-button.selected,
+html[data-theme='dark'] .exercise-replacement-picker button.selected,
+html[data-theme='dark'] .workout-equipment-option.selected {
+  color: var(--color-gold-hover);
+  background: var(--color-gold-soft);
+}
+
+@media (max-width: 760px) {
+  .auth-page { background-attachment: scroll; background-position: center center; background-size: cover; }
 }

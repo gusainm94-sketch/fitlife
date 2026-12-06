@@ -10,11 +10,20 @@ import {
   getCompletedWorkoutSessions,
   getEligibleBadgeIds,
   getProgressPeriodSummary,
+  getProgressHue,
   getWeekId,
   getWorkoutProgress,
   loadEarnedBadgeIds,
   saveNewlyEarnedBadges,
 } from './progress.js'
+
+test('progress hue follows the red-yellow-green ramp', () => {
+  assert.equal(getProgressHue(0), '0deg')
+  assert.equal(getProgressHue(25), '30deg')
+  assert.equal(getProgressHue(50), '60deg')
+  assert.equal(getProgressHue(75), '90deg')
+  assert.equal(getProgressHue(100), '120deg')
+})
 
 function completeOneWorkout(workoutProgress, mode, weekId, dayIndex) {
   const dayId = WEEKDAYS[dayIndex].id

@@ -1,6 +1,7 @@
 import { Check, Droplets, Footprints, RotateCcw, Sparkles, Utensils, Moon, Dumbbell } from 'lucide-react'
 import { formatToday } from '../utils/date.js'
 import { useDailyRecord } from '../hooks/useDailyRecord.js'
+import { getProgressHue } from '../utils/progress.js'
 import {
   DAILY_HABITS,
   DAILY_WATER_GOAL_ML,
@@ -48,7 +49,7 @@ function WaterTracker() {
         <div><strong>{intake.totalMl.toLocaleString()}</strong><span> ml consumed</span></div>
         <span className="water-goal-label">{progress}% of goal</span>
       </div>
-      <div className="tracker-progress-track" role="progressbar" aria-label="Daily water goal progress" aria-valuemin="0" aria-valuemax={DAILY_WATER_GOAL_ML} aria-valuenow={Math.min(intake.totalMl, DAILY_WATER_GOAL_ML)}>
+      <div className="tracker-progress-track water-progress-track" role="progressbar" aria-label="Daily water goal progress" aria-valuemin="0" aria-valuemax={DAILY_WATER_GOAL_ML} aria-valuenow={Math.min(intake.totalMl, DAILY_WATER_GOAL_ML)}>
         <span className="water-progress-fill" style={{ width: `${progress}%` }} />
       </div>
       <p className="water-remaining">{remaining > 0 ? `${remaining.toLocaleString()} ml left to reach your goal` : 'Daily water goal reached — nice work!'}</p>
@@ -74,7 +75,7 @@ function HabitTracker() {
   }
 
   return (
-    <section className="panel tracker-panel habits-tracker-panel" aria-labelledby="habits-tracker-heading">
+    <section className="panel tracker-panel habits-tracker-panel" style={{ '--progress-hue': getProgressHue(completionPercent) }} aria-labelledby="habits-tracker-heading">
       <div className="tracker-panel-heading">
         <span className="tracker-feature-icon habit-feature-icon"><Check size={19} /></span>
         <div><p className="eyebrow">Make today your own</p><h2 id="habits-tracker-heading">Daily habits</h2><p>Small routines, steady progress</p></div>
@@ -82,7 +83,7 @@ function HabitTracker() {
       </div>
       <div className="habit-progress-label"><span>{completedCount} of {DAILY_HABITS.length} completed</span><strong>{completionPercent}%</strong></div>
       <div className="tracker-progress-track" role="progressbar" aria-label="Daily habit completion" aria-valuemin="0" aria-valuemax={DAILY_HABITS.length} aria-valuenow={completedCount}>
-        <span className="habit-progress-fill" style={{ width: `${completionPercent}%`, '--progress-percent': completionPercent }} />
+        <span className="habit-progress-fill" style={{ width: `${completionPercent}%` }} />
       </div>
       <div className="habit-list">
         {DAILY_HABITS.map(({ id, label, detail }, index) => {

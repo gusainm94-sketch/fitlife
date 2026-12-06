@@ -8,6 +8,13 @@ export const ACHIEVEMENT_DETAILS_STORAGE_KEY = 'fitlife.achievement-details.v1'
 export const VISITED_SECTIONS_STORAGE_KEY = 'fitlife.visited-sections.v1'
 export const BADGE_UPDATE_EVENT = 'fitlife:badges-updated'
 
+// CSS calc() cannot reliably multiply two numbers in all supported browsers.
+// Keep the progress calculation in the UI and expose only its hue for styling.
+export function getProgressHue(percent) {
+  const normalized = Math.max(0, Math.min(100, Number(percent) || 0))
+  return `${normalized * 1.2}deg`
+}
+
 export const BADGES = [
   { id: 'first-workout', name: 'First Workout', description: 'Complete every exercise in your first workout session.', icon: 'dumbbell' },
   { id: 'hydration-hero', name: 'Hydration Hero', description: 'Reach your daily water goal of 2,000 ml.', icon: 'droplets', legacy: true },

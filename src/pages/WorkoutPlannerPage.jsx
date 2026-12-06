@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Check, CheckCircle2, Dumbbell, ExternalLink, House, Play, RotateCcw, Search, Sparkles, Target, Timer, TriangleAlert, Replace } from 'lucide-react'
 import { useAppData } from '../hooks/useAppData.js'
+import { getProgressHue } from '../utils/progress.js'
 import { GYM_DIFFICULTIES, GYM_WORKOUTS, WEEKDAYS, WEEKLY_WORKOUTS } from '../data/workouts.js'
 import { EQUIPMENT_OPTIONS, NO_EQUIPMENT, filterWorkoutPlan, getExerciseAlternatives, toggleEquipmentSelection } from '../data/equipment.js'
 import { getExerciseSafetyWarnings, getPotentialExerciseAlternatives } from '../data/exerciseSafety.js'
@@ -148,9 +149,9 @@ function WorkoutProgress({ completed, total, hasScheduledWorkout }) {
   const percent = total ? Math.round((completed / total) * 100) : hasScheduledWorkout ? 0 : 100
 
   return (
-    <div className="workout-progress-block">
+    <div className="workout-progress-block" style={{ '--progress-hue': getProgressHue(percent) }}>
       <div className="workout-progress-label"><span><Target size={14} /> Workout Progress</span><strong>{total && completed === total ? 'Workout Completed!' : total ? `${completed} / ${total} exercises completed` : hasScheduledWorkout ? 'No matching exercises' : 'Rest day'} <b>{percent}%</b></strong></div>
-      <div className="workout-progress-track" role="progressbar" aria-label="Daily workout completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{ width: `${percent}%`, '--progress-percent': percent }} /></div>
+      <div className="workout-progress-track" role="progressbar" aria-label="Daily workout completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{ width: `${percent}%` }} /></div>
     </div>
   )
 }
