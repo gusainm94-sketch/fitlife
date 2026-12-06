@@ -58,7 +58,7 @@
 .calorie-history-result strong { color: var(--ink); font-size: 12px; font-weight: 700; }
 .calorie-history-result span { margin-top: 3px; color: var(--muted); font-size: 8px; }
 .calorie-edit-button { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: var(--surface); cursor: pointer; }
-.calorie-edit-button:hover { border-color: #b7cdbb; color: var(--emerald); }
+.calorie-edit-button:hover { border-color: var(--color-gold); color: var(--color-gold-strong); }
 .calorie-duration-edit { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; margin-top: 8px; }
 .calorie-duration-edit label { width: min(100%, 145px); font-size: 9px; }
 .calorie-duration-edit input { height: 33px; }
@@ -80,9 +80,9 @@ html[data-theme='dark'] .calorie-edit-button {
 html[data-theme='dark'] .calorie-form input,
 html[data-theme='dark'] .calorie-form select,
 html[data-theme='dark'] .calorie-duration-edit input {
-  border-color: #46564a;
+  border-color: var(--line);
   color: var(--ink);
-  background: #17211a;
+  background: var(--surface-soft);
 }
 html[data-theme='dark'] .calorie-estimate-preview {
   border-color: var(--line);
