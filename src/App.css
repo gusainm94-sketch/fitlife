@@ -407,6 +407,24 @@
   .workout-equipment-panel summary small { max-width: 220px; line-height: 1.4; }
 }
 
+/* Keep exercise actions together on wide cards while allowing them to move
+   below the exercise details on narrow cards. The controls retain their
+   existing labels and handlers; only their presentation changes. */
+.exercise-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 12px; min-width: 0; }
+.exercise-actions .exercise-replace-button { margin-top: 13px; }
+
+@media (max-width: 760px) {
+  .exercise-card { flex-wrap: wrap; }
+  .exercise-actions { flex: 1 1 calc(100% - 38px); margin-left: 38px; justify-content: flex-start; }
+  .exercise-actions .exercise-replace-button { margin-top: 0; }
+}
+
+@media (max-width: 420px) {
+  .exercise-actions { flex-direction: column; align-items: stretch; }
+  .exercise-actions .exercise-check,
+  .exercise-actions .exercise-replace-button { width: 100%; min-width: 0; min-height: 40px; justify-content: center; }
+}
+
 .profile-injury-field { min-width: 0; margin: 0; padding: 0; border: 0; color: var(--muted); font-size: 11px; font-weight: 650; }
 .profile-injury-field legend { padding: 0; }
 .profile-injury-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 7px; margin: 10px 0 12px; }
@@ -2561,9 +2579,9 @@ body:has(.habits-page) { --forest: var(--color-near-black); --forest-deep: var(-
 .habits-page .water-add-button:hover { background: color-mix(in srgb, var(--color-water-soft) 82%, var(--surface)); }
 .habits-page .habit-row:hover { border-color: var(--color-border-strong); background: var(--surface-soft); }
 
-/* Fixed section photographs remain fixed while content scrolls. On portrait
-   phones, contain preserves the important subject and lets the token canvas
-   colour fill any intentional letterbox area. */
+/* Fixed section photographs remain fixed while content scrolls. The mobile
+   boundary below fits each wide source to the available width and lets the
+   charcoal canvas fill the remaining portrait height without distortion. */
 .section-background { background-color: var(--color-near-black); background-size: cover; }
 .section-background::after { background: transparent; }
 .section-background-overview { background-position: center top; }
@@ -3005,4 +3023,50 @@ html[data-theme='dark'] .workout-equipment-option.selected {
 
 @media (max-width: 760px) {
   .auth-page { background-attachment: scroll; background-position: center center; background-size: cover; }
+}
+
+/* Final background boundary: the login photograph is rendered by a stable
+   viewport layer, so theme changes only affect interface colours. */
+.auth-page {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-near-black);
+  background-image: none;
+}
+
+.auth-page::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background-color: var(--color-near-black);
+  background-image: url('/backgrounds/login.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.auth-topbar,
+.auth-content { position: relative; z-index: 1; }
+
+/* Portrait phones use a readable image band with a neutral fill instead of
+   forcing every wide photograph to cover the full-height viewport. */
+@media (max-width: 760px) {
+  .auth-page::before {
+    background-position: center top;
+    background-size: 100% auto;
+  }
+
+  .section-background {
+    background-size: 100% auto;
+    background-position: center top;
+  }
+
+  .section-background-overview { background-position: center top; }
+  .section-background-workout { background-position: 62% top; }
+  .section-background-nutrition-calculator,
+  .section-background-calories,
+  .section-background-fitness-tracker,
+  .section-background-water-intake { background-position: center top; }
 }

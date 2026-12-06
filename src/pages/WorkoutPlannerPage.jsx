@@ -84,10 +84,12 @@ function ExerciseCard({ exercise, originalExercise, completed, onToggle, onRepla
           {exercise.duration && <span><Timer size={13} /> {exercise.duration}</span>}
         </div>
       </div>
-      {onReplace && <button className="exercise-replace-button" type="button" onClick={onReplace}><Replace size={14} /> Replace Exercise</button>}
-      <button className="exercise-check" type="button" aria-pressed={completed} aria-label={`${completed ? 'Mark incomplete' : 'Mark complete'}: ${exercise.name}`} onClick={onToggle}>
-        {completed ? <><Check size={15} strokeWidth={2.5} /> <span>Completed</span></> : <span>Mark as Done</span>}
-      </button>
+      <div className="exercise-actions">
+        {onReplace && <button className="exercise-replace-button" type="button" onClick={onReplace}><Replace size={14} /> Replace Exercise</button>}
+        <button className="exercise-check" type="button" aria-pressed={completed} aria-label={`${completed ? 'Mark incomplete' : 'Mark complete'}: ${exercise.name}`} onClick={onToggle}>
+          {completed ? <><Check size={15} strokeWidth={2.5} /> <span>Completed</span></> : <span>Mark as Done</span>}
+        </button>
+      </div>
     </article>
   )
 }
