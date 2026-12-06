@@ -289,6 +289,8 @@
 .workout-day-focus { max-width: 100%; overflow: hidden; color: #55655a; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
 .workout-day-status { color: #8d9990; font-size: 8px; }
 .workout-day-button.is-today .workout-day-name { color: var(--color-gold-strong); }
+.workout-day-button.is-not-started .workout-day-status { color: var(--color-danger); font-weight: 700; }
+.workout-day-button.is-in-progress .workout-day-status { color: var(--color-warning); font-weight: 700; }
 .workout-day-button.is-done .workout-day-status { color: var(--color-success); font-weight: 700; }
 .workout-session { padding: 21px; }
 .workout-session-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #edf0ed; }
@@ -1089,11 +1091,13 @@ html[data-theme='dark'] .achievement-card h2 {
 }
 html[data-theme='dark'] .welcome-row h1 span,
 html[data-theme='dark'] .workout-day-button.is-today .workout-day-name,
-html[data-theme='dark'] .workout-day-button.is-done .workout-day-status,
 html[data-theme='dark'] .habit-progress-label strong,
 html[data-theme='dark'] .achievement-pending {
   color: var(--color-gold-hover);
 }
+html[data-theme='dark'] .workout-day-button.is-not-started .workout-day-status { color: var(--color-danger); }
+html[data-theme='dark'] .workout-day-button.is-in-progress .workout-day-status { color: var(--color-warning); }
+html[data-theme='dark'] .workout-day-button.is-done .workout-day-status { color: var(--color-success); }
 html[data-theme='dark'] .breadcrumb,
 html[data-theme='dark'] .date-label,
 html[data-theme='dark'] .stat-top,
@@ -1973,19 +1977,19 @@ body:not(:has(.habits-page)) .membership-page .pricing-card.premium { box-shadow
 body:not(:has(.habits-page)) .music-page .panel { border-color: #ded8f1; }
 body:not(:has(.habits-page)) .music-page .eyebrow { color: #6c55a3; }
 
-html[data-theme='dark'] body:not(:has(.habits-page)) .topbar { background: rgb(11 19 40 / 86%); }
-html[data-theme='dark'] body:not(:has(.habits-page)) .sidebar { background: linear-gradient(180deg, #101b33 0%, #080f20 100%); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .topbar { background: color-mix(in srgb, var(--canvas) 88%, transparent); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .sidebar { background: linear-gradient(180deg, var(--color-near-black), #181b1f 74%, var(--color-charcoal)); }
 html[data-theme='dark'] body:not(:has(.habits-page)) .stat-icon,
-html[data-theme='dark'] body:not(:has(.habits-page)) .summary-icon { color: #9ab7ff; background: #1a2e59; }
-html[data-theme='dark'] body:not(:has(.habits-page)) .summary-item { border-color: #243653; }
-html[data-theme='dark'] body:not(:has(.habits-page)) .text-action { color: #ffc19b; background: #3a281f; }
-html[data-theme='dark'] body:not(:has(.habits-page)) .text-action:hover { background: #4c3023; }
-html[data-theme='dark'] body:not(:has(.habits-page)) .dashboard-membership { border-color: #2d4367; background: linear-gradient(100deg, #172641, #30261f); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .summary-icon { color: var(--color-gold-hover); background: var(--color-gold-soft); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .summary-item { border-color: var(--line); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .text-action { color: var(--color-gold-hover); background: var(--color-gold-soft); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .text-action:hover { background: var(--surface-soft); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .dashboard-membership { border-color: var(--line); background: linear-gradient(100deg, var(--surface), var(--color-gold-soft)); }
 html[data-theme='dark'] body:not(:has(.habits-page)) .diet-page .panel,
-html[data-theme='dark'] body:not(:has(.habits-page)) .nutrition-page .panel { border-color: #51463e; background: #242b2b; }
-html[data-theme='dark'] body:not(:has(.habits-page)) .workout-page .panel { border-color: #5a3e46; }
-html[data-theme='dark'] body:not(:has(.habits-page)) .progress-page .panel { border-color: #315552; }
-html[data-theme='dark'] body:not(:has(.habits-page)) .membership-page .panel { border-color: #594f3c; }
+html[data-theme='dark'] body:not(:has(.habits-page)) .nutrition-page .panel { border-color: var(--line); background: var(--surface); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .workout-page .panel { border-color: var(--line); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .progress-page .panel { border-color: var(--line); }
+html[data-theme='dark'] body:not(:has(.habits-page)) .membership-page .panel { border-color: var(--line); }
 
 /* Calm dark theme: keep surfaces close in value and reserve sage for actions and focus. */
 html[data-theme='dark'] body,
@@ -1995,14 +1999,14 @@ html[data-theme='dark'] .auth-page,
 html[data-theme='dark'] .profile-setup-page { color: var(--ink); background: var(--canvas); }
 
 html[data-theme='dark'] body:not(:has(.habits-page)) .sidebar {
-  background: linear-gradient(180deg, #1d2d25 0%, #17241e 70%, #142019 100%);
+  background: linear-gradient(180deg, var(--color-near-black), #181b1f 74%, var(--color-charcoal));
   box-shadow: 12px 0 30px rgb(0 0 0 / 16%);
 }
 html[data-theme='dark'] body:not(:has(.habits-page)) .topbar,
 html[data-theme='dark'] .auth-topbar,
 html[data-theme='dark'] .mobile-nav {
   border-color: var(--line);
-  background: rgb(27 36 32 / 92%);
+  background: color-mix(in srgb, var(--canvas) 88%, transparent);
 }
 
 html[data-theme='dark'] .panel,
@@ -2034,8 +2038,8 @@ html[data-theme='dark'] .workout-day-button.selected,
 html[data-theme='dark'] .exercise-card.completed,
 html[data-theme='dark'] .diet-meal-card.selected,
 html[data-theme='dark'] .habit-row.completed {
-  border-color: #4c6755;
-  background: #24352b;
+  border-color: var(--color-gold);
+  background: var(--color-gold-soft);
 }
 
 html[data-theme='dark'] .icon-button,
@@ -2065,7 +2069,7 @@ html[data-theme='dark'] .exercise-video-search,
 html[data-theme='dark'] .exercise-video-filters {
   border-color: var(--line);
   color: var(--ink);
-  background: #17201b;
+  background: var(--surface-soft);
 }
 html[data-theme='dark'] input::placeholder,
 html[data-theme='dark'] textarea::placeholder { color: #8f9d94; }
@@ -2077,28 +2081,28 @@ html[data-theme='dark'] .auth-submit,
 html[data-theme='dark'] .nutrition-primary-button,
 html[data-theme='dark'] .pricing-primary-action {
   color: #f2f7f3;
-  background: #5f9570;
+  background: var(--color-gold);
 }
 html[data-theme='dark'] .workout-mode-toggle button.active:hover,
 html[data-theme='dark'] .workout-difficulty-toggle button.active:hover,
 html[data-theme='dark'] .primary-button:hover,
 html[data-theme='dark'] .auth-submit:hover,
 html[data-theme='dark'] .nutrition-primary-button:hover {
-  background: #70a981;
+  background: var(--color-gold-hover);
 }
 html[data-theme='dark'] .exercise-check:not([aria-pressed='true']):hover,
 html[data-theme='dark'] .exercise-replace-button:hover,
 html[data-theme='dark'] .secondary-button:hover,
 html[data-theme='dark'] .icon-button:hover {
-  border-color: #668573;
-  background: #26382d;
+  border-color: var(--color-gold);
+  background: var(--surface-soft);
 }
 html[data-theme='dark'] .exercise-video-link {
-  border-color: #405849;
-  color: #b6d8bd;
-  background: #24352b;
+  border-color: var(--line);
+  color: var(--color-gold-hover);
+  background: var(--surface);
 }
-html[data-theme='dark'] .exercise-video-link:hover { border-color: #668573; background: #2b4233; }
+html[data-theme='dark'] .exercise-video-link:hover { border-color: var(--color-gold); background: var(--color-gold-soft); }
 html[data-theme='dark'] .mobile-nav a.active,
 html[data-theme='dark'] .mobile-more-links a.active { color: var(--color-gold-hover); background: var(--color-gold-soft); }
 html[data-theme='dark'] .mobile-more-panel { border-color: var(--line); background: var(--surface); }
@@ -2107,9 +2111,7 @@ html[data-theme='dark'] .tracker-progress-track,
 html[data-theme='dark'] .water-track,
 html[data-theme='dark'] .activity-chart-column { background: color-mix(in srgb, var(--line) 75%, transparent); }
 html[data-theme='dark'] .workout-progress-track span,
-html[data-theme='dark'] .tracker-progress-track > span,
-html[data-theme='dark'] .water-progress-fill,
-html[data-theme='dark'] .habit-progress-fill { background: var(--color-gold); }
+html[data-theme='dark'] .habit-progress-fill { background: hsl(var(--progress-hue, 0deg) var(--progress-saturation) var(--progress-lightness)); }
 html[data-theme='dark'] body:not(:has(.habits-page)) .workout-page .panel,
 html[data-theme='dark'] body:not(:has(.habits-page)) .diet-page .panel,
 html[data-theme='dark'] body:not(:has(.habits-page)) .nutrition-page .panel,
@@ -2208,13 +2210,13 @@ body:not(:has(.habits-page)) .main-area {
 }
 
 .section-background-overview {
-  background-image: none;
+  background-image: url('/backgrounds/overview_section.png');
   background-color: var(--color-near-black);
   background-position: center top;
 }
 
 .section-background-overview::after {
-  background: linear-gradient(180deg, rgb(17 19 21 / 18%), rgb(17 19 21 / 48%));
+  background: transparent;
 }
 
 .section-background-workout {
@@ -2223,7 +2225,7 @@ body:not(:has(.habits-page)) .main-area {
 }
 
 .section-background-workout::after {
-  background: linear-gradient(115deg, rgb(17 19 21 / 76%) 0%, rgb(32 35 40 / 58%) 52%, rgb(17 19 21 / 84%) 100%);
+  background: transparent;
 }
 
 .section-background-nutrition-calculator {
@@ -2232,7 +2234,7 @@ body:not(:has(.habits-page)) .main-area {
 }
 
 .section-background-nutrition-calculator::after {
-  background: linear-gradient(135deg, rgb(17 19 21 / 74%) 0%, rgb(198 161 91 / 18%) 52%, rgb(241 239 233 / 26%) 100%);
+  background: transparent;
 }
 
 .section-background-calories {
@@ -2241,7 +2243,7 @@ body:not(:has(.habits-page)) .main-area {
 }
 
 .section-background-calories::after {
-  background: linear-gradient(180deg, rgb(17 19 21 / 70%) 0%, rgb(32 35 40 / 52%) 50%, rgb(17 19 21 / 78%) 100%);
+  background: transparent;
 }
 
 .section-background-fitness-tracker {
@@ -2250,7 +2252,7 @@ body:not(:has(.habits-page)) .main-area {
 }
 
 .section-background-fitness-tracker::after {
-  background: linear-gradient(120deg, rgb(17 19 21 / 74%) 0%, rgb(198 161 91 / 16%) 55%, rgb(17 19 21 / 78%) 100%);
+  background: transparent;
 }
 
 .section-background-water-intake {
@@ -2259,7 +2261,7 @@ body:not(:has(.habits-page)) .main-area {
 }
 
 .section-background-water-intake::after {
-  background: linear-gradient(135deg, rgb(29 92 132 / 38%), rgb(17 19 21 / 38%), rgb(29 92 132 / 46%));
+  background: transparent;
 }
 
 /* Charcoal + warm gold theme layer. These tokens are intentionally shared by
@@ -2520,7 +2522,7 @@ textarea:focus { border-color: var(--color-gold); box-shadow: 0 0 0 3px rgb(198 
 
 .auth-page {
   background-color: var(--color-near-black);
-  background-image: linear-gradient(135deg, rgb(17 19 21 / 74%), rgb(17 19 21 / 48%)), url('/backgrounds/overview_section.png');
+  background-image: url('/backgrounds/login.png');
   background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;
@@ -2563,7 +2565,7 @@ body:has(.habits-page) { --forest: var(--color-near-black); --forest-deep: var(-
    phones, contain preserves the important subject and lets the token canvas
    colour fill any intentional letterbox area. */
 .section-background { background-color: var(--color-near-black); background-size: cover; }
-.section-background::after { background: linear-gradient(135deg, rgb(17 19 21 / 60%), rgb(17 19 21 / 76%)); }
+.section-background::after { background: transparent; }
 .section-background-overview { background-position: center top; }
 .section-background-workout { background-position: 62% center; }
 .section-background-nutrition-calculator,
@@ -2576,7 +2578,7 @@ body:has(.habits-page) { --forest: var(--color-near-black); --forest-deep: var(-
   .section-background { background-size: contain; background-position: center center; }
   .section-background-overview { background-position: center top; }
   .section-background-workout { background-position: 62% center; }
-  .section-background::after { background: linear-gradient(180deg, rgb(17 19 21 / 48%), rgb(17 19 21 / 72%)); }
+  .section-background::after { background: transparent; }
   .page-content { max-width: 100%; overflow-x: hidden; }
   .auth-content { min-width: 0; }
 }
@@ -2711,7 +2713,7 @@ html[data-theme='dark'] body:has(.habits-page) { --ink: var(--color-warm-white);
   --section-line: var(--line);
 }
 .auth-page {
-  background-image: linear-gradient(135deg, rgb(17 19 21 / 74%), rgb(17 19 21 / 48%)), url('/backgrounds/login.png');
+  background-image: url('/backgrounds/login.png');
 }
 
 /* Completion progress is a semantic ramp: red at 0%, yellow at 50%, green at
@@ -2755,7 +2757,7 @@ html[data-theme='dark'] body:has(.habits-page) { --ink: var(--color-warm-white);
 .water-tracker-panel .water-total-row > div span,
 .water-tracker-panel .water-remaining { color: var(--muted); }
 .section-background-water-intake::after {
-  background: linear-gradient(135deg, rgb(17 19 21 / 42%), rgb(29 92 132 / 38%), rgb(17 19 21 / 58%));
+  background: transparent;
 }
 
 /* Green remains reserved for actual completion/success states. */
@@ -2826,7 +2828,7 @@ html body:not(:has(.habits-page)) .music-page .eyebrow { color: var(--color-gold
 /* Final audit boundary: shared tokens win over legacy section overrides. */
 .auth-page {
   background-color: var(--color-near-black);
-  background-image: linear-gradient(135deg, rgb(17 19 21 / 58%), rgb(17 19 21 / 42%)), url('/backgrounds/login.png');
+  background-image: url('/backgrounds/login.png');
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -2834,7 +2836,7 @@ html body:not(:has(.habits-page)) .music-page .eyebrow { color: var(--color-gold
 
 html[data-theme='dark'] .auth-page {
   background-color: var(--color-near-black);
-  background-image: linear-gradient(135deg, rgb(17 19 21 / 66%), rgb(17 19 21 / 48%)), url('/backgrounds/login.png');
+  background-image: url('/backgrounds/login.png');
 }
 
 .workout-page .workout-progress-track,
@@ -2853,8 +2855,18 @@ html[data-theme='dark'] .auth-page {
 
 .workout-page .workout-day-button.is-done {
   border-color: color-mix(in srgb, var(--color-success) 56%, var(--line));
-  background: var(--color-success-soft);
+  background: var(--surface);
 }
+
+.workout-page .workout-day-button.is-not-started { box-shadow: inset 3px 0 var(--color-danger); }
+.workout-page .workout-day-button.is-in-progress { box-shadow: inset 3px 0 var(--color-warning); }
+.workout-page .workout-day-button.is-done { box-shadow: inset 3px 0 var(--color-success); }
+.workout-page .workout-day-button.is-not-started:not(.selected) { background: var(--color-danger-soft); }
+.workout-page .workout-day-button.is-in-progress:not(.selected) { background: var(--color-warning-soft); }
+.workout-page .workout-day-button.is-done:not(.selected) { background: var(--color-success-soft); }
+.workout-page .workout-day-button.selected.is-not-started { box-shadow: inset 3px 0 var(--color-danger), inset 0 0 0 1px var(--color-gold); }
+.workout-page .workout-day-button.selected.is-in-progress { box-shadow: inset 3px 0 var(--color-warning), inset 0 0 0 1px var(--color-gold); }
+.workout-page .workout-day-button.selected.is-done { box-shadow: inset 3px 0 var(--color-success), inset 0 0 0 1px var(--color-gold); }
 
 .nav-link:hover,
 .mobile-nav a:hover,

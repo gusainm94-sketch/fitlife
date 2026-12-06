@@ -30,6 +30,11 @@ function getDayCompletion(plan, dayProgress = {}) {
 
 function WeekDayButton({ day, date, plan, hasScheduledWorkout, dayProgress, selected, onSelect }) {
   const completion = getDayCompletion(plan, dayProgress)
+  const statusClass = completion.isComplete
+    ? 'is-done'
+    : completion.completed > 0
+      ? 'is-in-progress'
+      : 'is-not-started'
   const status = plan.exercises.length === 0
     ? hasScheduledWorkout ? '0 available' : 'Rest'
     : completion.isComplete
@@ -39,7 +44,7 @@ function WeekDayButton({ day, date, plan, hasScheduledWorkout, dayProgress, sele
         : `${completion.total} moves`
 
   return (
-    <button className={`workout-day-button${selected ? ' selected' : ''}${date.isToday ? ' is-today' : ''}${completion.isComplete ? ' is-done' : ''}`} type="button" aria-pressed={selected} aria-label={`${day.name}, ${plan.title}${date.isToday ? ', today' : ''}`} onClick={onSelect}>
+    <button className={`workout-day-button ${statusClass}${selected ? ' selected' : ''}${date.isToday ? ' is-today' : ''}`} type="button" aria-pressed={selected} aria-label={`${day.name}, ${plan.title}${date.isToday ? ', today' : ''}`} onClick={onSelect}>
       <span className="workout-day-name">{day.shortName}</span>
       <strong className="workout-day-number">{date.dayNumber}</strong>
       <span className="workout-day-focus">{plan.focus}</span>

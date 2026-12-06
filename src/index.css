@@ -24,6 +24,8 @@
   --color-border-strong: #c8c4bb;
   --color-success: #6f9b78;
   --color-success-soft: #e6efe7;
+  --color-warning: #b7832f;
+  --color-warning-soft: #fbf1d7;
   --color-danger: #b85c52;
   --color-danger-soft: #f7e8e5;
   --color-info: #5e8ca0;
@@ -119,6 +121,8 @@ html[data-theme='dark'] {
   --color-gold-soft: #3b3323;
   --color-success: #a0bd91;
   --color-success-soft: #2d3a2c;
+  --color-warning: #e1bc68;
+  --color-warning-soft: #4a3920;
   --color-danger: #e08a80;
   --color-danger-soft: #3d2826;
   --color-info: #91b9c8;
