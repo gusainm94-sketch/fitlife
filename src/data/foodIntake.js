@@ -18,7 +18,8 @@ export function isFoodIntakeRecord(record) {
     && typeof record.nutrients === 'object'
     && !Array.isArray(record.nutrients)
     && NUTRIENT_KEYS.every((key) => (
-      record.nutrients[key] === null
+      record.nutrients[key] === undefined
+      || record.nutrients[key] === null
       || (Number.isFinite(record.nutrients[key]) && record.nutrients[key] >= 0)
     ))
 }
