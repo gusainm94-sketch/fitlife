@@ -2,7 +2,7 @@ import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BadgeCheck, Check, 
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Link } from 'react-router-dom'
 import { useAppData } from '../hooks/useAppData.js'
-import { formatToday, getTodayKey } from '../utils/date.js'
+import { formatToday, getGreeting, getTodayKey } from '../utils/date.js'
 import { useDailyRecord } from '../hooks/useDailyRecord.js'
 import {
   DAILY_HABITS,
@@ -150,7 +150,7 @@ export default function DashboardPage() {
 
   return (
     <div className="page-content dashboard-page">
-      <section className="welcome-row"><div><p className="eyebrow">{formatToday({ year: 'numeric' })}</p><h1>Good morning, {firstName} <span>✦</span></h1><p className="welcome-subtitle">Your focus: {profile.goal}. Let’s make today count.</p></div><div className="date-pill"><Sparkles size={14} /> Week · {weekly.completedWorkouts} workouts · Month · {monthly.completedWorkouts} workouts</div></section>
+      <section className="welcome-row"><div><p className="eyebrow">{formatToday({ year: 'numeric' })}</p><h1>{getGreeting()}, {firstName} <span>✦</span></h1><p className="welcome-subtitle">Your focus: {profile.goal}. Let’s make today count.</p></div><div className="date-pill"><Sparkles size={14} /> Week · {weekly.completedWorkouts} workouts · Month · {monthly.completedWorkouts} workouts</div></section>
       <section className="stats-grid" aria-label="Today's fitness statistics">{dashboardStats.map((stat) => <StatCard key={stat.label} stat={stat} />)}</section>
       <section className="dashboard-membership panel" aria-label="Current membership">
         <span className="dashboard-membership-icon"><BadgeCheck size={19} /></span>

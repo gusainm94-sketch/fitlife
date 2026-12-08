@@ -7,6 +7,16 @@ export function formatToday(options = {}) {
   }).format(new Date())
 }
 
+export function getGreeting(date = new Date()) {
+  const hour = date.getHours()
+
+  if (hour < 5) return 'Good night'
+  if (hour < 12) return 'Good morning'
+  if (hour < 17) return 'Good afternoon'
+  if (hour < 21) return 'Good evening'
+  return 'Good night'
+}
+
 export function getTodayKey(date = new Date()) {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
