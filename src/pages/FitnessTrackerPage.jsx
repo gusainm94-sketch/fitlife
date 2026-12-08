@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { useAppData } from '../hooks/useAppData.js'
 import { getProfileCalorieWeight } from '../data/calories.js'
 import { FITNESS_MEASUREMENTS, createFitnessTrackerRecord, getFitnessTrackerDailySummary, getFitnessTrackerHistory, isFitnessTrackerRecord } from '../data/fitnessTracker.js'
-import { RUNNING_SESSIONS_STORAGE_KEY, calculateRunningMetrics, estimateRunningCalories, formatRunningDuration, formatRunningPace, haversineDistanceKm, normalizeRunningSessions } from '../data/running.js'
+import { RUNNING_SESSIONS_STORAGE_KEY, RUNNING_UPDATE_EVENT, calculateRunningMetrics, estimateRunningCalories, formatRunningDuration, formatRunningPace, haversineDistanceKm, normalizeRunningSessions } from '../data/running.js'
 import { formatDateKey, getTodayKey } from '../utils/date.js'
 import { readLocalJson, writeLocalJson } from '../utils/localStorage.js'
 import './FitnessTracker.css'
@@ -241,6 +241,7 @@ function RunningTracker({ profile }) {
     const next = normalizeRunningSessions([...sessions, nextSession])
     if (next.length !== sessions.length + 1 || !writeLocalJson(RUNNING_SESSIONS_STORAGE_KEY, next)) return false
     setSessions(next)
+    window.dispatchEvent(new Event(RUNNING_UPDATE_EVENT))
     return true
   }
 

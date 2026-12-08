@@ -1,4 +1,5 @@
 export const RUNNING_SESSIONS_STORAGE_KEY = 'fitlife.running-sessions.v1'
+export const RUNNING_UPDATE_EVENT = 'fitlife:running-updated'
 
 const TRACKING_METHODS = ['gps', 'manual']
 const MAX_REASONABLE_DISTANCE_KM = 500
