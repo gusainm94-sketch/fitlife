@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Check, Droplets, Footprints, RotateCcw, Sparkles, Utensils, Moon, Dumbbell } from 'lucide-react'
 import { formatToday } from '../utils/date.js'
 import { useDailyRecord } from '../hooks/useDailyRecord.js'
+import { readLocalJson, writeLocalJson } from '../utils/localStorage.js'
 import { getProgressHue } from '../utils/progress.js'
 import {
   DAILY_HABITS,
@@ -15,11 +17,48 @@ import {
 
 const waterAmounts = [250, 500, 750]
 const habitIcons = [Footprints, Dumbbell, Utensils, Droplets, Moon]
+const WATER_GOAL_STORAGE_KEY = 'fitlife-water-goal.v1'
+
+function getStoredWaterGoal() {
+  const savedGoal = readLocalJson(WATER_GOAL_STORAGE_KEY, null)
+  return Number.isFinite(savedGoal) && savedGoal > 0 ? savedGoal : DAILY_WATER_GOAL_ML
+}
 
 function WaterTracker() {
   const { data: intake, updateData } = useDailyRecord(WATER_STORAGE_KEY, createWaterIntake, isWaterIntake)
-  const progress = Math.min(100, Math.round((intake.totalMl / DAILY_WATER_GOAL_ML) * 100))
-  const remaining = Math.max(0, DAILY_WATER_GOAL_ML - intake.totalMl)
+  const [waterGoal, setWaterGoal] = useState(() => getStoredWaterGoal())
+  const [isEditingGoal, setIsEditingGoal] = useState(false)
+  const [goalDraft, setGoalDraft] = useState('')
+  const [goalError, setGoalError] = useState('')
+  const progress = Math.min(100, Math.round((intake.totalMl / waterGoal) * 100))
+  const remaining = Math.max(0, waterGoal - intake.totalMl)
+
+  function openGoalEditor() {
+    setGoalDraft(String(waterGoal))
+    setGoalError('')
+    setIsEditingGoal(true)
+  }
+
+  function cancelGoalEdit() {
+    setGoalError('')
+    setIsEditingGoal(false)
+  }
+
+  function saveGoal(event) {
+    event.preventDefault()
+    const nextGoal = Number(goalDraft)
+    if (!goalDraft.trim() || !Number.isFinite(nextGoal) || nextGoal <= 0) {
+      setGoalError('Enter a positive number of ml.')
+      return
+    }
+    if (!writeLocalJson(WATER_GOAL_STORAGE_KEY, nextGoal)) {
+      setGoalError('Unable to save your water goal. Check browser storage availability.')
+      return
+    }
+    setWaterGoal(nextGoal)
+    setIsEditingGoal(false)
+    setGoalError('')
+  }
 
   function addWater(amount) {
     updateData((current) => ({
@@ -43,13 +82,13 @@ function WaterTracker() {
     <section className="panel tracker-panel water-tracker-panel" aria-labelledby="water-tracker-heading">
       <div className="tracker-panel-heading">
         <span className="tracker-feature-icon water-feature-icon"><Droplets size={19} /></span>
-        <div><p className="eyebrow">A small sip at a time</p><h2 id="water-tracker-heading">Water intake</h2><p>Daily goal · {DAILY_WATER_GOAL_ML.toLocaleString()} ml</p></div>
+        <div><p className="eyebrow">A small sip at a time</p><h2 id="water-tracker-heading">Water intake</h2><p className="water-goal-display">Daily goal · {waterGoal.toLocaleString()} ml <button className="tracker-secondary-button water-edit-goal-button" type="button" onClick={openGoalEditor}>Edit Goal</button></p>{isEditingGoal && <form className="water-goal-form" onSubmit={saveGoal}><label htmlFor="water-goal-input">Daily goal (ml)</label><input id="water-goal-input" type="number" min="0" step="any" value={goalDraft} onChange={(event) => setGoalDraft(event.target.value)} autoFocus required /><button className="tracker-secondary-button" type="submit">Save</button><button className="tracker-secondary-button" type="button" onClick={cancelGoalEdit}>Cancel</button>{goalError && <span className="water-goal-error" role="alert">{goalError}</span>}</form>}</div>
       </div>
       <div className="water-total-row">
         <div><strong>{intake.totalMl.toLocaleString()}</strong><span> ml consumed</span></div>
         <span className="water-goal-label">{progress}% of goal</span>
       </div>
-      <div className="tracker-progress-track water-progress-track" role="progressbar" aria-label="Daily water goal progress" aria-valuemin="0" aria-valuemax={DAILY_WATER_GOAL_ML} aria-valuenow={Math.min(intake.totalMl, DAILY_WATER_GOAL_ML)}>
+      <div className="tracker-progress-track water-progress-track" role="progressbar" aria-label="Daily water goal progress" aria-valuemin="0" aria-valuemax={waterGoal} aria-valuenow={Math.min(intake.totalMl, waterGoal)}>
         <span className="water-progress-fill" style={{ width: `${progress}%` }} />
       </div>
       <p className="water-remaining">{remaining > 0 ? `${remaining.toLocaleString()} ml left to reach your goal` : 'Daily water goal reached — nice work!'}</p>

@@ -856,6 +856,10 @@ html[data-theme='dark'] .nutrition-summary-card.exceeded { border-color: #714839
 .tracker-panel-heading p:last-child { margin: 5px 0 0; color: #929b94; font-size: 10px; }
 .tracker-feature-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 12px; }
 .water-feature-icon { color: #46899a; background: #eaf5f7; }
+.water-tracker-panel .water-edit-goal-button { min-height: 25px; margin-left: 6px; padding: 0 7px; font-size: 9px; vertical-align: middle; }
+.water-tracker-panel .water-goal-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.water-tracker-panel .water-goal-form input { width: 90px; min-height: 30px; padding: 0 7px; font-size: 10px; }
+.water-tracker-panel .water-goal-error { flex-basis: 100%; color: var(--color-danger); font-size: 10px; }
 .habit-feature-icon { color: var(--color-gold); background: var(--color-gold-soft); }
 .water-total-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 25px; }
 .water-total-row > div { display: flex; align-items: baseline; gap: 4px; }
