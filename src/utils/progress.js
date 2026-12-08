@@ -1,6 +1,7 @@
 import { DAILY_HABITS, DAILY_WATER_GOAL_ML } from '../data/dailyTrackers.js'
 import { GYM_DIFFICULTIES, GYM_WORKOUTS, WEEKDAYS, WEEKLY_WORKOUTS } from '../data/workouts.js'
 import { normalizeFoodIntake } from '../data/foodIntake.js'
+import { calculateDailyTotals, normalizeNutritionDailyRecord } from '../data/nutrition.js'
 import { readLocalJson, writeLocalJson } from './localStorage.js'
 
 export const REWARDS_STORAGE_KEY = 'fitlife.earned-badges.v1'
@@ -208,6 +209,8 @@ export function buildDailyProgressRecords({
   workoutProgress = {},
   calorieHistory = [],
   fitnessTrackerRecords = [],
+  nutritionHistory = {},
+  waterGoalMl = DAILY_WATER_GOAL_ML,
 } = {}) {
   const dates = new Set()
   for (const history of [waterHistory, habitHistory]) {
@@ -230,6 +233,10 @@ export function buildDailyProgressRecords({
   }
   const foodIntake = normalizeFoodIntake(foodIntakeHistory)
   for (const record of foodIntake) dates.add(record.date)
+  const nutritionRecords = Object.values(nutritionHistory).filter((record) => (
+    isDatedRecord(record) && Boolean(record.data?.meals)
+  ))
+  for (const record of nutritionRecords) dates.add(record.date)
 
   const workoutRecords = getWorkoutActivityRecords(workoutProgress)
   Object.keys(workoutRecords).forEach((date) => dates.add(date))
@@ -262,6 +269,12 @@ export function buildDailyProgressRecords({
       (intakeCaloriesByDate.get(record.date) ?? 0) + record.caloriesKcal,
     )
   }
+  for (const record of nutritionRecords) {
+    const calories = calculateDailyTotals(normalizeNutritionDailyRecord(record.data, record.date).meals).caloriesKcal
+    if (Number.isFinite(calories)) {
+      intakeCaloriesByDate.set(record.date, (intakeCaloriesByDate.get(record.date) ?? 0) + calories)
+    }
+  }
 
   return [...dates].sort().map((date) => {
     const waterRecord = waterHistory[date]
@@ -285,7 +298,7 @@ export function buildDailyProgressRecords({
       fitnessTrackerWorkoutMinutes: trackerWorkoutMinutesByDate.has(date)
         ? trackerWorkoutMinutesByDate.get(date)
         : null,
-      completedGoals: Number((waterRecord?.data?.totalMl ?? 0) >= DAILY_WATER_GOAL_ML)
+      completedGoals: Number((waterRecord?.data?.totalMl ?? 0) >= waterGoalMl)
         + Number(completedHabits === DAILY_HABITS.length),
     }
   })

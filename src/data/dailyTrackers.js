@@ -1,6 +1,11 @@
 export const WATER_STORAGE_KEY = 'fitlife-water-intake'
 export const HABITS_STORAGE_KEY = 'fitlife-daily-habits'
+export const WATER_GOAL_STORAGE_KEY = 'fitlife-water-goal.v1'
 export const DAILY_WATER_GOAL_ML = 2000
+
+export function normalizeWaterGoal(value) {
+  return Number.isFinite(value) && value > 0 ? value : DAILY_WATER_GOAL_ML
+}
 
 export const DAILY_HABITS = [
   { id: 'morning-walk', label: 'Morning walk', detail: 'Start the day with a little movement.' },

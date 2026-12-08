@@ -2,11 +2,10 @@ import { useState } from 'react'
 import { Check, Droplets, Footprints, RotateCcw, Sparkles, Utensils, Moon, Dumbbell } from 'lucide-react'
 import { formatToday } from '../utils/date.js'
 import { useDailyRecord } from '../hooks/useDailyRecord.js'
-import { readLocalJson, writeLocalJson } from '../utils/localStorage.js'
+import { useAppData } from '../hooks/useAppData.js'
 import { getProgressHue } from '../utils/progress.js'
 import {
   DAILY_HABITS,
-  DAILY_WATER_GOAL_ML,
   HABITS_STORAGE_KEY,
   WATER_STORAGE_KEY,
   createHabitCompletions,
@@ -17,16 +16,10 @@ import {
 
 const waterAmounts = [250, 500, 750]
 const habitIcons = [Footprints, Dumbbell, Utensils, Droplets, Moon]
-const WATER_GOAL_STORAGE_KEY = 'fitlife-water-goal.v1'
-
-function getStoredWaterGoal() {
-  const savedGoal = readLocalJson(WATER_GOAL_STORAGE_KEY, null)
-  return Number.isFinite(savedGoal) && savedGoal > 0 ? savedGoal : DAILY_WATER_GOAL_ML
-}
 
 function WaterTracker() {
   const { data: intake, updateData } = useDailyRecord(WATER_STORAGE_KEY, createWaterIntake, isWaterIntake)
-  const [waterGoal, setWaterGoal] = useState(() => getStoredWaterGoal())
+  const { waterGoalMl: waterGoal, saveWaterGoal } = useAppData()
   const [isEditingGoal, setIsEditingGoal] = useState(false)
   const [goalDraft, setGoalDraft] = useState('')
   const [goalError, setGoalError] = useState('')
@@ -51,11 +44,10 @@ function WaterTracker() {
       setGoalError('Enter a positive number of ml.')
       return
     }
-    if (!writeLocalJson(WATER_GOAL_STORAGE_KEY, nextGoal)) {
+    if (!saveWaterGoal(nextGoal)) {
       setGoalError('Unable to save your water goal. Check browser storage availability.')
       return
     }
-    setWaterGoal(nextGoal)
     setIsEditingGoal(false)
     setGoalError('')
   }

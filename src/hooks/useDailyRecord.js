@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getTodayKey } from '../utils/date.js'
-import { readLocalJson } from '../utils/localStorage.js'
+import { getAccountStorageKey, readLocalJson, STORAGE_UPDATED_EVENT } from '../utils/localStorage.js'
 import { HABITS_STORAGE_KEY, WATER_STORAGE_KEY } from '../data/dailyTrackers.js'
 import { WORKOUT_PROGRESS_STORAGE_KEY } from '../data/profile.js'
 import { saveNewlyEarnedBadges } from '../utils/progress.js'
@@ -39,6 +39,28 @@ export function useDailyRecord(key, createInitialData, isValidData) {
       document.removeEventListener('visibilitychange', refreshForToday)
       window.removeEventListener('focus', refreshForToday)
       window.removeEventListener('pageshow', refreshForToday)
+    }
+  }, [key, createInitialData, isValidData])
+
+  useEffect(() => {
+    const refreshFromStorage = () => {
+      const today = getTodayKey()
+      const next = loadDailyRecord(key, createInitialData, isValidData, today)
+      setHistory((current) => ({ ...current, ...next.history }))
+      setRecord((current) => JSON.stringify(current) === JSON.stringify(next.record) ? current : next.record)
+    }
+    const matches = (event) => event.type === 'storage'
+      ? event.key === getAccountStorageKey(key) || event.key === getAccountStorageKey(`${key}.history.v1`)
+      : event.detail?.key === key
+        || event.detail?.key === `${key}.history.v1`
+        || event.detail?.storageKey === getAccountStorageKey(key)
+        || event.detail?.storageKey === getAccountStorageKey(`${key}.history.v1`)
+    const handleUpdate = (event) => { if (matches(event)) refreshFromStorage() }
+    window.addEventListener(STORAGE_UPDATED_EVENT, handleUpdate)
+    window.addEventListener('storage', handleUpdate)
+    return () => {
+      window.removeEventListener(STORAGE_UPDATED_EVENT, handleUpdate)
+      window.removeEventListener('storage', handleUpdate)
     }
   }, [key, createInitialData, isValidData])
 

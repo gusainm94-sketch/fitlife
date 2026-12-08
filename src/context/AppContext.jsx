@@ -17,6 +17,7 @@ import {
   getFitnessTrackerCalorieActivities,
   normalizeFitnessTrackerRecords,
 } from '../data/fitnessTracker.js'
+import { DAILY_WATER_GOAL_ML, WATER_GOAL_STORAGE_KEY, normalizeWaterGoal } from '../data/dailyTrackers.js'
 import { readLocalJson, writeLocalJson } from '../utils/localStorage.js'
 import { saveNewlyEarnedBadges } from '../utils/progress.js'
 import { getWeekDateKeys } from '../utils/progress.js'
@@ -101,6 +102,7 @@ export function AppProvider({ children, user }) {
     normalizeFitnessTrackerRecords(readLocalJson(FITNESS_TRACKER_STORAGE_KEY, []))
   ))
   const [fitnessTrackerStorageError, setFitnessTrackerStorageError] = useState(false)
+  const [waterGoalMl, setWaterGoalMl] = useState(() => normalizeWaterGoal(readLocalJson(WATER_GOAL_STORAGE_KEY, DAILY_WATER_GOAL_ML)))
   const [equipmentPreferences, setEquipmentPreferences] = useState(() => (
     normalizeEquipmentPreferences(readLocalJson(EQUIPMENT_PREFERENCES_STORAGE_KEY, null))
   ))
@@ -146,6 +148,26 @@ export function AppProvider({ children, user }) {
       console.error('FitLife could not save calorie activity history. Check browser storage availability.')
     }
   }, [baseCalorieActivities, savedCalorieActivities.length])
+
+  useEffect(() => {
+    const refreshWaterGoal = () => {
+      const next = normalizeWaterGoal(readLocalJson(WATER_GOAL_STORAGE_KEY, DAILY_WATER_GOAL_ML))
+      setWaterGoalMl((current) => current === next ? current : next)
+    }
+    window.addEventListener('focus', refreshWaterGoal)
+    window.addEventListener('pageshow', refreshWaterGoal)
+    return () => {
+      window.removeEventListener('focus', refreshWaterGoal)
+      window.removeEventListener('pageshow', refreshWaterGoal)
+    }
+  }, [])
+
+  const saveWaterGoal = useCallback((value) => {
+    const next = normalizeWaterGoal(value)
+    if (!Number.isFinite(Number(value)) || Number(value) <= 0 || !writeLocalJson(WATER_GOAL_STORAGE_KEY, next)) return false
+    setWaterGoalMl(next)
+    return true
+  }, [])
 
   const addCalorieActivity = useCallback((activity) => {
     if (!isCalorieActivity(activity)) return false
@@ -292,7 +314,9 @@ export function AppProvider({ children, user }) {
     fitnessTrackerRecords,
     saveFitnessTrackerRecords,
     fitnessTrackerStorageError,
-  }), [profile, updateProfile, profileStorageError, equipmentPreferences, updateEquipmentPreferences, equipmentStorageError, workoutProgress, workoutCompletions, workoutReplacements, toggleWorkoutExercise, saveWorkoutReplacement, calorieActivities, addCalorieActivity, updateCalorieActivityDuration, calorieStorageError, fitnessTrackerRecords, saveFitnessTrackerRecords, fitnessTrackerStorageError])
+    waterGoalMl,
+    saveWaterGoal,
+  }), [profile, updateProfile, profileStorageError, equipmentPreferences, updateEquipmentPreferences, equipmentStorageError, workoutProgress, workoutCompletions, workoutReplacements, toggleWorkoutExercise, saveWorkoutReplacement, calorieActivities, addCalorieActivity, updateCalorieActivityDuration, calorieStorageError, fitnessTrackerRecords, saveFitnessTrackerRecords, fitnessTrackerStorageError, waterGoalMl, saveWaterGoal])
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }

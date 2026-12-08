@@ -1,5 +1,6 @@
 export const ACCOUNTS_STORAGE_KEY = 'fitlife.accounts.v1'
 export const SESSION_STORAGE_KEY = 'fitlife.session.v1'
+export const STORAGE_UPDATED_EVENT = 'fitlife:storage-updated'
 
 export function getAccountStorageKey(key) {
   if (key === 'fitlife.theme') return key
@@ -22,7 +23,11 @@ export function readLocalJson(key, fallback) {
 
 export function writeLocalJson(key, value) {
   try {
-    window.localStorage.setItem(getAccountStorageKey(key), JSON.stringify(value))
+    const storageKey = getAccountStorageKey(key)
+    window.localStorage.setItem(storageKey, JSON.stringify(value))
+    if (typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+      window.dispatchEvent(new window.CustomEvent(STORAGE_UPDATED_EVENT, { detail: { key, storageKey } }))
+    }
     return true
   } catch {
     return false

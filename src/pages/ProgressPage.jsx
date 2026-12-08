@@ -4,7 +4,6 @@ import { DEFAULT_PROFILE } from '../data/profile.js'
 import { useDailyRecord } from '../hooks/useDailyRecord.js'
 import {
   DAILY_HABITS,
-  DAILY_WATER_GOAL_ML,
   HABITS_STORAGE_KEY,
   WATER_STORAGE_KEY,
   createHabitCompletions,
@@ -60,7 +59,7 @@ function WeightVisualization({ weight, isSampleProfile }) {
 }
 
 export default function ProgressPage() {
-  const { profile, workoutProgress, calorieActivities, fitnessTrackerRecords } = useAppData()
+  const { profile, workoutProgress, calorieActivities, fitnessTrackerRecords, waterGoalMl } = useAppData()
   const { data: water, history: waterHistory } = useDailyRecord(WATER_STORAGE_KEY, createWaterIntake, isWaterIntake)
   const { data: habits, history: habitHistory } = useDailyRecord(HABITS_STORAGE_KEY, createHabitCompletions, isHabitCompletions)
   const workouts = getWorkoutProgress(workoutProgress)
@@ -73,6 +72,7 @@ export default function ProgressPage() {
     workoutProgress,
     calorieHistory: calorieActivities,
     fitnessTrackerRecords,
+    waterGoalMl,
   })
   const weekStart = getWeekId()
   const monthStart = `${todayKey.slice(0, 7)}-01`
@@ -82,7 +82,7 @@ export default function ProgressPage() {
   const historyRows = [...progressRecords].reverse()
   const habitCount = DAILY_HABITS.filter(({ id }) => habits[id]).length
   const habitPercent = Math.round((habitCount / DAILY_HABITS.length) * 100)
-  const waterPercent = Math.min(100, Math.round((water.totalMl / DAILY_WATER_GOAL_ML) * 100))
+  const waterPercent = Math.min(100, Math.round((water.totalMl / waterGoalMl) * 100))
   const bmi = calculateBMI(profile.height, profile.weight)
   const bmiCategory = getBMICategory(bmi)
   const isSampleProfile = Object.keys(DEFAULT_PROFILE).every((key) => profile[key] === DEFAULT_PROFILE[key])
@@ -98,7 +98,7 @@ export default function ProgressPage() {
         <ProgressBar label="Daily workout" value={workouts.dailyPercent === null ? 'Rest day' : `${workouts.dailyPercent}%`} detail={workouts.dailyPercent === null ? 'No workout is planned for today' : 'Best completion across your gym or home plan today'} icon={Activity} />
         <ProgressBar label="Weekly workouts" value={`${workouts.completedDays} / ${workouts.plannedDays}`} detail={`${weeklySummary.completedWorkouts} completed workout${weeklySummary.completedWorkouts === 1 ? '' : 's'} from saved records`} icon={Check} />
         <ProgressBar label="Daily habits" value={`${habitCount} / ${DAILY_HABITS.length}`} detail={`${habitPercent}% of today's habits completed`} icon={Check} tone="habit" />
-        <ProgressBar label="Water intake" value={`${waterPercent}%`} detail={`${water.totalMl.toLocaleString()} of ${DAILY_WATER_GOAL_ML.toLocaleString()} ml today`} icon={Droplets} tone="water" />
+        <ProgressBar label="Water intake" value={`${waterPercent}%`} detail={`${water.totalMl.toLocaleString()} of ${waterGoalMl.toLocaleString()} ml today`} icon={Droplets} tone="water" />
       </section>
 
       <section className="progress-metric-grid period-summary-grid" aria-label="Historical progress summaries">
